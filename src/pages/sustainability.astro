@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Motifs from '../components/Motifs.astro';
+import { img } from '../lib';
+---
+<Base title="Slow & sustainable" description="How Ashta works: only cotton, handblock prints and handwoven fabric, and fabric waste upcycled into one-of-a-kind pieces. Honest about what is still a work in progress.">
+  <PageHero kicker="Our approach" title="Slow & sustainable" chapter="Start">
+    <p>We are not 100% sustainable, and we don’t pretend to be. What we believe in is doing our best, consciously and consistently, to reduce our impact on the planet.</p>
+  </PageHero>
+
+  <section class="section" data-chapter="Cotton">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">A promise to the planet</span>
+        <h2>Only cotton.</h2>
+        <p>At Ashta, we hold our Mother Earth’s well-being close to our hearts. We work only with cotton: gentle on the skin and kinder to the planet.</p>
+        <p>Our pieces are made from handblock prints by artisans and handwoven cotton from weavers.</p>
+      </div>
+      <div class="reveal"><div class="arch"><img src={img('2025_11_pxl20230623095847001-1', 'lg')} alt="Moon phases appliquéd on a cream shirt" loading="lazy" width="1280" height="1920" /></div></div>
+    </div>
+  </section>
+
+  <section class="section dark" data-chapter="Waste">
+    <div class="wrap split rev">
+      <div class="reveal"><div class="arch"><img src={img('2025_11_pxl20240524023402997', 'lg')} alt="Appliqué made from fabric waste on handwoven khaddar" loading="lazy" width="1280" height="1920" /></div></div>
+      <div class="reveal">
+        <span class="kicker">Giving life to fabric waste</span>
+        <h2>Nothing goes to waste.</h2>
+        <p>Our production waste, trims and cut pieces, is upcycled into patchwork and fabric to create one-of-a-kind pieces.</p>
+        <p>Thingal, for instance, is appliqué hand embroidery made with fabric waste on handwoven khaddar.</p>
+        <div class="btn-row"><a class="btn solid" href="/collections/best-sellers/">See Thingal & Aazhi</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper" data-chapter="Upcycle">
+    <div class="wrap center">
+      <Motifs kind="lotus" class="lotus" />
+      <span class="kicker" style="display:block">Your sarees, again</span>
+      <h2>Saree to anything you want.</h2>
+      <p>Do you love your sarees enough to never let them go? We’ll help you wear them again, in a different way, Ashta style. Ask us about the Upcycle Project.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn ink" href="/customise/">Ask about upcycling</a></div>
+      <span class="pending">Pending from Ashta: before-and-after photographs, workshop details, and any certifications or impact figures. None are claimed until supplied.</span>
+    </div>
+  </section>
+</Base>

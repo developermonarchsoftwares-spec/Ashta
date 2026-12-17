@@ -1,0 +1,35 @@
+{
+  "name": "ashta-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
+    "@fontsource/tiro-tamil": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "astro": "^7.5.1",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^6.0.3"
+  }
+}

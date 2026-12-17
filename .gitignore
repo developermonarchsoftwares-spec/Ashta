@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+_src/raw
+_src/det
+*.log
+.claude/settings.local.json

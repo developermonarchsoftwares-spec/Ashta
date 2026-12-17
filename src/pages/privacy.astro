@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config';
+---
+<Base title="Privacy" description="How the Ashta website handles your information." noindex>
+  <PageHero kicker="Policies" title="Privacy" moon={false}><p>What this website does with the details you share.</p></PageHero>
+  <section class="section tight">
+    <div class="wrap policy">
+      <span class="pending">Pending from Ashta: the approved privacy policy text, the data controller details and a contact for privacy requests. This page is hidden from search engines until the approved text is added.</span>
+      <h2>What the site does today</h2>
+      <p class="note">This is a plain description of how the site is built, not the final legal text.</p>
+      <ul>
+        <li>The enquiry forms on the Customise and Contact pages put your message together in your browser. It is sent only when you choose: through WhatsApp, or to the form service Ashta connects, if one is set up.</li>
+        <li>{site.analyticsId ? 'Analytics are enabled on this site.' : 'No analytics are enabled on this site at the moment.'}</li>
+        <li>Product purchases happen on the current Ashta store, which has its own policies.</li>
+      </ul>
+    </div>
+  </section>
+</Base>

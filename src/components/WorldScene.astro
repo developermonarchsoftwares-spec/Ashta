@@ -1,0 +1,99 @@
+---
+/**
+ * One illustrated environment per world, drawn as layered SVG so it can parallax (g.ly[data-d] = depth).
+ * Decorative only: aria-hidden. Shapes are abstract architecture, plants, thread and light; no deities or ritual imagery.
+ */
+import type { WorldSlug } from '../worlds';
+interface Props { scene: WorldSlug; uid?: string; class?: string }
+const { scene, uid = scene, class: cls = '' } = Astro.props;
+const r = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const leaf = (x: number, y: number, s: number, a: number) => `translate(${x} ${y}) rotate(${a}) scale(${s})`;
+---
+<svg class={`scene scene-${scene} ${cls}`} viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {scene === 'nature' && (<>
+    <defs>
+      <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e0"/><stop offset=".55" stop-color="#dfe6c4"/><stop offset="1" stop-color="#a9bb86"/></linearGradient>
+      <radialGradient id={`${uid}-sun`}><stop offset="0" stop-color="#fff3b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="800" fill={`url(#${uid}-sky)`}/>
+    <g class="ly" data-d="0.1"><circle cx="880" cy="190" r="260" fill={`url(#${uid}-sun)`}/>
+      {range(5).map((i) => <path d={`M${760 + i * 55} 0 L${640 + i * 110} 800 L${720 + i * 110} 800 Z`} fill="#fff7c9" opacity=".12"/>)}</g>
+    <g class="ly" data-d="0.25">{range(9).map((i) => { const x = i * 150 - 20 + r(i) * 60; const h = 300 + r(i + 3) * 160; return <g><rect x={x} y={800 - h} width="16" height={h} fill="#6b7a3a" opacity=".55"/><ellipse cx={x + 8} cy={800 - h} rx={90 + r(i) * 40} ry={70 + r(i + 1) * 30} fill="#6b7a3a" opacity=".5"/></g>; })}</g>
+    <g class="ly" data-d="0.5">{range(16).map((i) => <path d="M0 0 C30 -50 90 -50 120 0 C90 40 30 40 0 0Z" fill={i % 3 === 0 ? '#4a5d2e' : '#7f9250'} opacity=".8" transform={leaf(40 + i * 75 + r(i) * 30, 520 + r(i + 5) * 160, 0.9 + r(i + 9), -30 + r(i + 2) * 70)}/>)}</g>
+    <g class="ly" data-d="0.8">{range(7).map((i) => { const x = 60 + i * 190 + r(i + 20) * 60; const y = 620 + r(i + 7) * 120; return <g transform={`translate(${x} ${y})`}><path d={`M0 180 C ${-10 + r(i) * 20} 90 0 40 0 0`} stroke="#4a5d2e" stroke-width="6" fill="none"/>{range(7).map((k) => <ellipse cx="0" cy="-26" rx="15" ry="38" fill={i % 2 ? '#f6f1e0' : '#e8b9a0'} transform={`rotate(${k * 51})`}/>)}<circle r="13" fill="#d6a23c"/></g>; })}</g>
+    <path d="M0 800 V690 C220 640 420 720 640 680 C860 640 1020 700 1200 660 V800Z" fill="#4a5d2e"/>
+  </>)}
+
+  {scene === 'sunset' && (<>
+    <defs>
+      <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f2a"/><stop offset=".35" stop-color="#d36a3a"/><stop offset=".7" stop-color="#f0b36a"/><stop offset="1" stop-color="#f6dcae"/></linearGradient>
+      <radialGradient id={`${uid}-sun`}><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#ffc860"/><stop offset="1" stop-color="#ffc860" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="800" fill={`url(#${uid}-sky)`}/>
+    <g class="ly" data-d="0.1"><circle cx="600" cy="470" r="330" fill={`url(#${uid}-sun)`}/><circle cx="600" cy="470" r="110" fill="#fff1c2"/></g>
+    <g class="ly" data-d="0.25"><path d="M0 560 L140 430 L260 520 L420 380 L560 540 L700 440 L860 560 L1000 410 L1200 540 V800 H0Z" fill="#a8452a" opacity=".75"/></g>
+    <g class="ly" data-d="0.45"><path d="M0 640 L180 520 L330 620 L520 500 L700 650 L900 540 L1200 640 V800 H0Z" fill="#8a3420"/></g>
+    <g class="ly" data-d="0.7">
+      <path d="M-40 700 C150 610 260 760 430 690 C600 620 740 760 920 690 C1060 640 1140 700 1240 670 V800 H-40Z" fill="#5f2316"/>
+      {range(4).map((i) => <path d={`M${150 + i * 280} 330 C${230 + i * 280} 290 ${310 + i * 280} 380 ${400 + i * 280} 340 C${340 + i * 280} 410 ${240 + i * 280} 360 ${150 + i * 280} 330Z`} fill="#fff1c2" opacity={0.28 + i * 0.05}/>)}
+      <g fill="#3b1b10"><rect x="980" y="560" width="14" height="140"/><path d="M930 540 H1044 L1022 520 H952Z"/><rect x="940" y="590" width="94" height="8"/></g>
+    </g>
+  </>)}
+
+  {scene === 'textile' && (<>
+    <defs>
+      <pattern id={`${uid}-weave`} width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#f1ead9"/><path d="M0 7h28M0 21h28" stroke="#d9c9a8" stroke-width="7"/><path d="M7 0v28M21 0v28" stroke="#e6dcc3" stroke-width="7" opacity=".9"/></pattern>
+    </defs>
+    <rect width="1200" height="800" fill={`url(#${uid}-weave)`}/>
+    <g class="ly" data-d="0.15" opacity=".85">{range(14).map((i) => <rect x={i * 90 + 10} y="0" width="3" height="800" fill="#27408b" opacity=".35"/>)}</g>
+    <g class="ly" data-d="0.35">{range(7).map((i) => <path d={`M-20 ${90 + i * 100} C 250 ${40 + i * 100 + (i % 2) * 90} 520 ${170 + i * 100} 800 ${80 + i * 100} S 1100 ${120 + i * 100} 1240 ${100 + i * 100}`} fill="none" stroke={['#27408b', '#a65a3a', '#5b4630', '#27408b', '#a65a3a', '#d9c9a8', '#27408b'][i]} stroke-width={7 - (i % 3) * 2} stroke-linecap="round" opacity=".8"/>)}</g>
+    <g class="ly" data-d="0.6"><path d="M200 0 V320" stroke="#5b4630" stroke-width="3"/><path d="M200 320 l-70 60 h140z" fill="#a65a3a"/><rect x="760" y="520" width="360" height="26" rx="13" fill="#5b4630"/><rect x="780" y="500" width="320" height="10" fill="#27408b"/>
+      <path d="M900 -20 L1000 280 L820 280Z" fill="#27408b" opacity=".9"/><g stroke="#f1ead9" stroke-width="2" opacity=".8">{range(7).map((i) => <path d={`M${865 + i * 20} ${40 + i * 30} L${955 - i * 6} ${40 + i * 30}`}/>)}</g></g>
+    <g class="ly" data-d="0.9"><path d="M-10 800 V640 Q300 560 600 650 T1210 620 V800Z" fill="#27408b"/><g stroke="#f1ead9" stroke-width="2" opacity=".6">{range(10).map((i) => <path d={`M${i * 130} 800 L${i * 130 + 60} 690`}/>)}</g></g>
+  </>)}
+
+  {scene === 'art' && (<>
+    <defs><linearGradient id={`${uid}-wall`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f0e6"/><stop offset="1" stop-color="#e3dccb"/></linearGradient>
+      <radialGradient id={`${uid}-spot`} cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="800" fill={`url(#${uid}-wall)`}/>
+    <g class="ly" data-d="0.1"><path d="M300 0 L120 800 H480Z" fill={`url(#${uid}-spot)`}/><path d="M900 0 L720 800 H1080Z" fill={`url(#${uid}-spot)`}/></g>
+    <g class="ly" data-d="0.3"><circle cx="220" cy="250" r="120" fill="none" stroke="#b99a52" stroke-width="3"/><circle cx="220" cy="250" r="86" fill="#232323"/><rect x="520" y="140" width="170" height="240" fill="none" stroke="#232323" stroke-width="3"/><path d="M520 380 L690 140" stroke="#b99a52" stroke-width="3"/></g>
+    <g class="ly" data-d="0.55"><path d="M840 120 C960 90 1060 190 1000 300 C940 410 800 380 790 270 C780 200 800 140 840 120Z" fill="#c4553a" opacity=".9"/><ellipse cx="610" cy="470" rx="70" ry="22" fill="#232323" opacity=".12"/><path d="M560 470 C560 380 660 380 660 470Z" fill="#b99a52"/></g>
+    <g class="ly" data-d="0.85"><rect x="0" y="640" width="1200" height="160" fill="#232323"/><rect x="80" y="560" width="120" height="100" fill="#f4f0e6"/><rect x="520" y="590" width="150" height="70" fill="#f4f0e6"/><rect x="940" y="540" width="110" height="120" fill="#f4f0e6"/><path d="M0 640H1200" stroke="#b99a52" stroke-width="3"/></g>
+  </>)}
+
+  {scene === 'heritage' && (<>
+    <defs><linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f1a"/><stop offset=".6" stop-color="#7a2a24"/><stop offset="1" stop-color="#c7993b"/></linearGradient>
+      <linearGradient id={`${uid}-beam`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+    <rect width="1200" height="800" fill={`url(#${uid}-sky)`}/>
+    <g class="ly" data-d="0.1"><path d="M470 0 L260 800 H620Z" fill={`url(#${uid}-beam)`}/><path d="M780 0 L640 800 H1020Z" fill={`url(#${uid}-beam)`} opacity=".7"/></g>
+    <g class="ly" data-d="0.3" fill="#2a0a12" opacity=".9">{range(5).map((i) => <path d={`M${40 + i * 240} 800 V420 A90 90 0 0 1 ${220 + i * 240} 420 V800 Z M${70 + i * 240} 800 V430 A60 60 0 0 1 ${190 + i * 240} 430 V800 Z`} fill-rule="evenodd"/>)}</g>
+    <g class="ly" data-d="0.55">
+      {range(5).map((i) => <path d={`M${160 + i * 240} ${330} q-20 -30 0 -60 q20 30 0 60z`} fill="#c7993b"/>)}
+      <g stroke="#c7993b" stroke-width="2" fill="none" opacity=".9">{range(6).map((i) => <path d={`M${60 + i * 200} 700 l30 -30 l30 30 l-30 30z M${60 + i * 200} 700 h60`}/>)}</g>
+    </g>
+    <g class="ly" data-d="0.85"><rect y="720" width="1200" height="80" fill="#1f2f6b"/><g fill="none" stroke="#d8b98a" stroke-width="2">{range(12).map((i) => <path d={`M${i * 100 + 50} 760 m-30 0 q30 -34 60 0 q-30 34 -60 0z`}/>)}</g></g>
+  </>)}
+
+  {scene === 'music' && (<>
+    <defs><radialGradient id={`${uid}-glow`} cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#5b4a86" stop-opacity=".8"/><stop offset="1" stop-color="#0e1330" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="800" fill="#0e1330"/>
+    <g class="ly" data-d="0.1"><circle cx="600" cy="380" r="420" fill={`url(#${uid}-glow)`}/>{[120, 190, 260, 330].map((rr) => <circle cx="600" cy="380" r={rr} fill="none" stroke="#c9a24a" stroke-width="1.2" opacity={0.5 - rr / 1000}/>)}</g>
+    <g class="ly" data-d="0.3">{range(5).map((i) => <path d={`M-20 ${300 + i * 36} C 200 ${230 + i * 36} 380 ${390 + i * 36} 600 ${300 + i * 36} S 1000 ${230 + i * 36} 1220 ${320 + i * 36}`} fill="none" stroke="#f3ead6" stroke-width="1.2" opacity=".55"/>)}</g>
+    <g class="ly" data-d="0.55">
+      <g transform="translate(1040 470) rotate(-24)" fill="#5a1a2e" stroke="#c9a24a" stroke-width="3"><ellipse rx="80" ry="105"/><rect x="-10" y="-330" width="20" height="230" fill="#c9a24a" stroke="none"/><circle r="22" fill="#0e1330"/></g>
+      <g transform="translate(900 250) rotate(18) scale(.75)" fill="#5a1a2e" stroke="#c9a24a" stroke-width="3"><path d="M-70 -30 Q0 -90 70 -30 L90 130 Q0 175 -90 130Z"/><path d="M-70 -30 Q0 20 70 -30" fill="none"/></g>
+    </g>
+    <g class="ly" data-d="0.85" fill="#c9a24a" opacity=".85">{range(48).map((i) => <rect x={i * 25 + 6} y={720 - (Math.abs(Math.sin(i * 0.5)) * 90 + r(i) * 40)} width="9" height={80 + Math.abs(Math.sin(i * 0.5)) * 90 + r(i) * 40} rx="3" class="bar" style={`--i:${i}`}/>)}</g>
+  </>)}
+
+  {scene === 'dreamscape' && (<>
+    <defs><linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbfe6"/><stop offset=".55" stop-color="#e7c6d4"/><stop offset="1" stop-color="#f7f1ea"/></linearGradient></defs>
+    <rect width="1200" height="800" fill={`url(#${uid}-sky)`}/>
+    <g class="ly" data-d="0.15">{range(6).map((i) => <ellipse cx={80 + i * 210 + r(i) * 60} cy={120 + r(i + 4) * 200} rx={110 + r(i) * 70} ry={26 + r(i + 2) * 16} fill="#fff" opacity=".55"/>)}</g>
+    <g class="ly" data-d="0.35"><circle cx="880" cy="190" r="70" fill="#f7f1ea"/><circle cx="905" cy="175" r="62" fill="#e7c6d4"/></g>
+    <g class="ly" data-d="0.55">{[[260, 470, 1], [820, 540, 1.25], [560, 300, 0.7]].map(([x, y, s], i) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-120 0 Q0 70 120 0 Q70 -20 0 -24 Q-70 -20 -120 0Z" fill="#8f7fa8"/><path d="M-90 -6 Q0 -60 90 -6" fill="#aec3dc"/><path d="M-30 -28 v-70 M-30 -98 a30 30 0 1 1 1 0" stroke="#6b5a86" stroke-width="5" fill="#e7b8c8"/><path d="M0 40 v60 M-20 40 v90 M24 40 v45" stroke="#8f7fa8" stroke-width="4" opacity=".7"/></g>)}</g>
+    <g class="ly" data-d="0.8"><path d="M-20 800 V660 C200 600 380 700 600 650 S1000 610 1220 680 V800Z" fill="#aec3dc"/><path d="M540 800 V560 a60 60 0 0 1 120 0 V800Z" fill="#f7f1ea"/><path d="M556 800 V566 a44 44 0 0 1 88 0 V800Z" fill="#cdbfe6"/></g>
+  </>)}
+</svg>

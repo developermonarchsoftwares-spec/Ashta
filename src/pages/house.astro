@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Skyline from '../components/Skyline.astro';
+import Motifs from '../components/Motifs.astro';
+import DayLayers from '../components/DayLayers.astro';
+import { site, tamilNames } from '../config';
+import { collections, groupLabel, img, inCollection } from '../lib';
+
+// Decorative sky dots keep to bands that sit clear of the headline and copy: a strip above the text,
+// plus (desktop only) the open sky to the right of the text column.
+const stars = Array.from({ length: 46 }, (_, i) => {
+  const top = i % 3 === 0;
+  return { x: top ? (i * 37 + 11) % 100 : 58 + ((i * 37 + 11) % 40), y: top ? 11 + ((i * 53 + 7) % 9) : 11 + ((i * 53 + 7) % 50), side: !top, d: ((i * 13) % 40) / 10 };
+});
+const flies = Array.from({ length: 14 }, (_, i) => ({ x: `${60 + ((i * 29 + 6) % 36)}%`, y: `${50 + ((i * 17) % 42)}%`, t: `${11 + (i % 5) * 2}s`, dl: `${(i % 7) * 1.7}s` }));
+const heroImg = '2025_11_pxl20230623095847001-1';
+
+---
+<Base title="The house of Ashta" header="dark">
+  <!-- 1 · Hero: dusk at the temple -->
+  <section class="hero" aria-labelledby="hero-title" data-chapter="Dusk">
+    <div class="sky" aria-hidden="true"></div>
+    <DayLayers hero />
+    <div class="stars" aria-hidden="true">{stars.map((s) => <i class={s.side ? 'side' : undefined} style={`left:${s.x}%;top:${s.y}%;animation-delay:${s.d}s`}></i>)}</div>
+    <Motifs kind="moon" class="moon" />
+    <div class="fireflies" aria-hidden="true">{flies.map((f) => <span style={`--x:${f.x};--y:${f.y};--t:${f.t};--dl:${f.dl}`}></span>)}</div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Coimbatore · a passion project since 2019</span>
+        <h1 id="hero-title"><span class="ta">{site.nameTamil}</span>Ashta</h1>
+        <p class="sub">{site.tagline}.</p>
+        <p style="margin-top:1.2rem;opacity:.85">{site.strap} Welcome to the journey of a passion project slowly becoming a brand.</p>
+        <div class="btn-row">
+          <a class="btn solid" href="#chambers">Enter the collections</a>
+          <a class="btn" href="/customise/">Make something for you</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="arch"><img src={img(heroImg, 'lg')} alt="A cream shirt with the phases of the moon appliquéd down the front, hung against terracotta brick" width="1280" height="1920" fetchpriority="high" /></div>
+      </div>
+    </div>
+    <div class="skyline-wrap"><Skyline fill="var(--cream)" tall /></div>
+    <span class="scroll-cue" aria-hidden="true">Scroll to wander in</span>
+  </section>
+
+  <!-- 2 · Intro -->
+  <section class="section" style="padding-top:2rem" data-chapter="Origin">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">Slow, homegrown, made for you</span>
+        <h2>Clothing that comes home to you.</h2>
+        <p class="lead">From timeless shirts to dresses that come with pockets, made from handblock prints by artisans and handwoven cotton from weavers.</p>
+        <p>Ashta is a homegrown clothing brand for those who seek a deeper connection between what they wear and the world they live in. Every piece is designed and stitched by a team of women tailors and artisans in Coimbatore.</p>
+        <div class="btn-row"><a class="btn ink" href="/story/">Read our story</a></div>
+      </div>
+      <div class="reveal" style="--d:.15s"><div class="arch"><img src={img('2026_02_pxl20240530115944853-1', 'lg')} alt="A white shirt with a navy indigo wave appliquéd across the front, held up against the sky" loading="lazy" width="1280" height="1920" /></div></div>
+    </div>
+  </section>
+
+  <!-- 3 · Chambers -->
+  <section class="section dark" id="chambers" style="padding-top:0" data-chapter="Collections">
+    <div class="border-band" style="margin-bottom:clamp(3rem,6vw,5rem)"></div>
+    <div class="wrap center">
+      <span class="kicker">The collections</span>
+      <h2 class="reveal">Step through a door.</h2>
+      <p class="reveal" style="opacity:.85">Each collection is its own chamber. Walk up to a door, or hover or tap it, and it opens.</p>
+      <Motifs kind="kolam" />
+    </div>
+    <div class="wrap">
+      <div class="chambers">
+        {collections.map((c, i) => (
+          <a class="chamber reveal" href={`/collections/${c.slug}/`} style={`--d:${(i % 4) * 0.12}s`}>
+            <div class="frame">
+              {c.hero && <img src={img(c.hero)} alt="" loading="lazy" width="640" height="960" />}
+              <span class="door l"></span><span class="door r"></span>
+              <span class="label">{tamilNames[c.slug] && <span class="ta">{tamilNames[c.slug]}</span>}<b>{c.name}</b></span>
+            </div>
+            <div class="cap"><strong>{c.name}</strong><span>{c.tagline}</span><em>{groupLabel[c.group]} · {inCollection(c).length} pieces</em></div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div style="margin-top:clamp(3rem,6vw,5rem)"><Skyline fill="var(--night-2)" glow={false} /></div>
+  </section>
+
+  <!-- 4 · Lamps: promise -->
+  <section class="section dark-2 scene" data-lamps data-scene="lamps" data-chapter="Promise" style="--scene-h:300vh">
+    <div class="scene-stick">
+    <div class="wrap center">
+      <span class="kicker">What we promise</span>
+      <h2 class="reveal">Light the three lamps.</h2>
+      <div class="lamps">
+        <button class="lamp-btn" aria-pressed="false" aria-label="Light the lamp: Cotton"><Motifs kind="lamp" /><span class="title">Cotton</span></button>
+        <button class="lamp-btn" aria-pressed="false" aria-label="Light the lamp: Makers"><Motifs kind="lamp" /><span class="title">Makers</span></button>
+        <button class="lamp-btn" aria-pressed="false" aria-label="Light the lamp: Waste"><Motifs kind="lamp" /><span class="title">Fabric waste</span></button>
+      </div>
+      <div class="lamp-text" aria-live="polite">
+        <p>We work only with cotton: gentle on the skin and kinder to the planet.</p>
+        <p>Handblock prints from artisans and handwoven cotton from weavers.</p>
+        <p>Production waste, trims and cut pieces, never goes to waste. It is upcycled into patchwork and one-of-a-kind pieces.</p>
+      </div>
+      <div class="honest" role="note">We are not 100% sustainable, and we don’t pretend to be. We are learning, evolving, and choosing better, one step at a time.</div>
+      <p class="scene-hint" aria-hidden="true">Keep scrolling to light them, or tap a lamp</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- 5 · Lantern fabric -->
+  <section class="section dark" style="padding-top:2rem" data-chapter="The cloth">
+    <div class="wrap center">
+      <span class="kicker">Look closer</span>
+      <h2 class="reveal">Hold the lantern to the cloth.</h2>
+      <p class="reveal">Move your finger or cursor across each piece to light up the stitching and the dye.</p>
+      <div class="lantern-grid">
+        <figure class="lantern" style="margin:0">
+          <img src={img('2025_11_pxl20240524023402997', 'lg')} alt="Moon phases in appliqué on a cream shirt" loading="lazy" width="1280" height="1920" />
+          <figcaption>Thingal · appliqué hand embroidery with fabric waste on handwoven khaddar</figcaption>
+        </figure>
+        <figure class="lantern" style="margin:0">
+          <img src={img('2026_02_pxl20240530115944853-1', 'lg')} alt="An indigo wave stitched across a white shirt" loading="lazy" width="1280" height="1920" />
+          <figcaption>Aazhi · naturally dyed indigo on handwoven khaddar with hand embroidery</figcaption>
+        </figure>
+      </div>
+      <div class="btn-row" style="justify-content:center"><a class="btn" href="/collections/best-sellers/">See the best sellers</a></div>
+    </div>
+  </section>
+
+  <!-- 6 · Path: process -->
+  <section class="section paper" data-chapter="Making">
+    <div class="wrap split pin-art">
+      <div>
+        <span class="kicker">How it is made</span>
+        <h2>Co-create. Made for you. Delivered.</h2>
+        <div class="path" data-draw>
+          <div class="step reveal"><span class="num">1</span><div><h3>Co-create with us</h3><p>Choose your fabric, style, and preferences.</p></div></div>
+          <div class="step reveal"><span class="num">2</span><div><h3>Made for you</h3><p>Crafted by our team of women tailors.</p></div></div>
+          <div class="step reveal"><span class="num">3</span><div><h3>From us to you</h3><p>Delivered to your doorstep.</p></div></div>
+        </div>
+        <div class="btn-row"><a class="btn ink" href="/customise/">Start a custom piece</a><a class="btn" href="/process/">See the process</a></div>
+      </div>
+      <div class="reveal"><div class="arch"><img src={img('2025_11_andini', 'lg')} alt="A woman in a block-printed dress with pockets against a brick wall" loading="lazy" width="1280" height="1920" /></div></div>
+    </div>
+  </section>
+
+  <!-- 7 · People + journey -->
+  <section class="section dark" data-chapter="People">
+    <div class="wrap">
+      <span class="kicker">The people</span>
+      <p class="tall-quote" data-words>Ashta is built on individual skill and collaboration.</p>
+      <p class="reveal" style="max-width:56ch">Behind Ashta are Samyuktha and Nandini, and with us are women tailors and artisans who specialise in what they do best.</p>
+      <div class="people reveal">
+        {['Samyuktha', 'Nandini', 'Priya akka', 'Lakshmi akka', 'Gotha akka', 'Sudarkodi', 'Saradha akka', 'Sasi akka', 'Amutha akka', 'Jency akka'].map((n) => <span>{n}</span>)}
+      </div>
+      <div class="facts reveal">
+        <div><b>2019</b><span>September, where it began</span></div>
+        <div><b>300+</b><span>customers across India and beyond</span></div>
+      </div>
+      <div class="btn-row"><a class="btn solid" href="/story/">The journey so far</a></div>
+    </div>
+  </section>
+
+  <!-- 8 · Instagram + connect -->
+  <section class="section plaster center" data-chapter="Visit">
+    <div class="wrap">
+      <Motifs kind="lotus" class="lotus" />
+      <span class="kicker" style="display:block">Say hello</span>
+      <h2>Come visit the terrace studio.</h2>
+      <p>We don’t have a store yet. Ashta is a home-based terrace studio. Visits are by appointment only, so please drop us a message to schedule yours.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn ink" href="/contact/">Write to us</a>
+        <a class="btn" href={site.instagram} target="_blank" rel="noopener">Follow {site.instagramHandle}</a>
+      </div>
+    </div>
+  </section>
+</Base>

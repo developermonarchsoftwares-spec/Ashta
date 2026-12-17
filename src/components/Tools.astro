@@ -1,0 +1,10 @@
+---
+/** Always-available controls: world selector, search, saved pieces, bag. Shared by the site header and every world header. */
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`tools ${cls}`}>
+  <button type="button" class="tool" data-open="worlds" aria-expanded="false" aria-controls="worlds-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4"/></g></svg><span>Worlds</span></button>
+  <button type="button" class="tool" data-open="search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/></g></svg><span>Search</span></button>
+  <button type="button" class="tool" data-open="cart" aria-expanded="false" aria-controls="cart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></g></svg><span>Bag</span><b class="count" data-bag-count hidden>0</b></button>
+</div>

@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import Motifs from '../components/Motifs.astro';
+import { site } from '../config';
+import { THEME } from '../theme-config';
+import { themeBoot } from '../theme-boot';
+import Tools from '../components/Tools.astro';
+import ShellPanels from '../components/ShellPanels.astro';
+import WorldHeader from '../components/WorldHeader.astro';
+import '../styles/worlds.css';
+import { worldBySlug, type WorldSlug } from '../worlds';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  /** 'dark' = header floats over a night hero; 'solid' = header has its own night bar */
+  header?: 'dark' | 'solid';
+  ogType?: string;
+  jsonLd?: Record<string, unknown>;
+  /** Keep a page out of search results (used for policy pages whose text is still pending). */
+  noindex?: boolean;
+  /** Render inside one of the seven worlds (own header, palette and type). */
+  world?: WorldSlug;
+  /** Pick up the world the visitor last came from (product pages). */
+  inherit?: boolean;
+  /** The page opens on a night-coloured hero whatever the Day/Night theme is (the world selector), so keep header text light. */
+  nightHero?: boolean;
+}
+const { title, description = 'Ashta is a homegrown, sustainable, custom-made clothing brand from Coimbatore. Designed & stitched with love.', image = '/media/2025_11_pxl20230623095847001-1-lg.webp', header = 'dark', ogType = 'website', jsonLd, noindex = false, world, inherit = false, nightHero = false } = Astro.props;
+const w = world ? worldBySlug(world) : undefined;
+const fullTitle = title === 'Ashta' ? 'Ashta · Designed & stitched with love' : `${title} · Ashta`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/collections/', label: 'Shop all' },
+  { href: '/customise/', label: 'Customise' },
+  { href: '/house/', label: 'The house' },
+  { href: '/story/', label: 'Our story' },
+  { href: '/sustainability/', label: 'Slow & sustainable', primary: false },
+  { href: '/process/', label: 'Process', primary: false },
+  { href: '/journal/', label: 'Journal', primary: false },
+  { href: '/contact/', label: 'Contact' },
+];
+const policies = [
+  { href: '/care-delivery-returns/', label: 'Care, delivery & returns' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/terms/', label: 'Terms' },
+];
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Ashta',
+  alternateName: 'Studio Ashta',
+  url: Astro.site?.toString(),
+  logo: new URL('/logo.png', Astro.site).toString(),
+  slogan: site.tagline,
+  address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+  sameAs: [site.instagram],
+};
+---
+<!doctype html>
+<html lang="en" class="no-js portal-in" data-world={world} data-inherited={inherit ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={THEME.metaColor.night} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/logo.png" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Ashta" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script is:inline define:vars={{ inherit }}>(function(){var d=document.documentElement;try{var pp=sessionStorage.getItem('ashta-portal');if(!pp)d.classList.remove('portal-in');else d.style.setProperty('--pc',JSON.parse(pp).c);if(inherit){var w=sessionStorage.getItem('ashta-world');if(w&&/^[a-z]+$/.test(w)){d.setAttribute('data-world',w);d.setAttribute('data-inherited','');}}}catch(e){d.classList.remove('portal-in');}})();</script>
+    <script is:inline set:html={`(${themeBoot.toString()})(${JSON.stringify(THEME)});`}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {site.analyticsId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`}></script>
+        <script is:inline define:vars={{ id: site.analyticsId }}>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments)} gtag('js', new Date()); gtag('config', id);</script>
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {w ? <WorldHeader world={w} /> : (
+    <header class={`site-header ${header === 'solid' ? 'solid' : ''}`} data-tone={nightHero ? 'night' : undefined}>
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Ashta, home">
+          <img src="/logo.png" alt="" width="52" height="46" />
+          <b>Ashta</b>
+        </a>
+        <Tools class="in-bar" />
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav class="nav" id="nav" aria-label="Main">
+          {nav.filter((n) => n.primary !== false).map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <div class="theme-ctl">
+            <button class="theme-btn" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to day/night theme">
+              <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+              <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg>
+            </button>
+            <button class="theme-auto" type="button" data-theme-auto aria-pressed="true" aria-label="Follow India time (automatic theme)">Auto</button>
+          </div>
+          <Tools class="in-nav" />
+        </nav>
+      </div>
+    </header>)}
+    <main id="main"><slot /></main>
+    <ShellPanels world={world} />
+    <footer class="site-footer">
+      <div class="border-band" style="position:absolute;inset:0 0 auto 0"></div>
+      <div class="wrap">
+        <Motifs kind="lotus" class="lotus" />
+        <p class="big ta">{site.nameTamil}</p>
+        <p class="big">Ashta</p>
+        <p style="margin-inline:auto;opacity:.8">A homegrown clothing brand for those who seek a deeper connection between what they wear and the world they live in.</p>
+        <div class="foot-links">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href={site.instagram} rel="noopener" target="_blank">Instagram {site.instagramHandle}</a>
+        </div>
+        <div class="foot-links foot-legal" aria-label="Policies">
+          {policies.map((n) => <a href={n.href}>{n.label}</a>)}
+        </div>
+        <p class="note" style="margin-inline:auto;color:var(--on-night);opacity:.75">{site.origin} · Studio visits by appointment only</p>
+        <small>© Studio Ashta Pvt Ltd. All rights reserved.</small>
+      </div>
+    </footer>
+    <script src="../scripts/world.js"></script>
+    <script src="../scripts/shell.js"></script>
+  </body>
+</html>
+
+<style is:global>
+  .lotus { width: 64px; margin: 0 auto 1rem; color: var(--gold); }
+</style>

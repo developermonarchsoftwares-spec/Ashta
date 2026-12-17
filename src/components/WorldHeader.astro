@@ -1,0 +1,23 @@
+---
+import { worlds, type World } from '../worlds';
+import Tools from './Tools.astro';
+interface Props { world: World }
+const { world } = Astro.props;
+---
+<header class="w-head" data-wh={world.slug}>
+  <div class="w-head-in">
+    <a class="w-brand" href="/" data-portal data-portal-color="#11173a" aria-label="Ashta. Back to the world selector">
+      <img src="/logo.png" alt="" width="40" height="35" /><b>Ashta</b>
+    </a>
+    <p class="w-where" aria-label="You are in"><span>{world.name}</span></p>
+    <nav class="w-nav" aria-label="Shop">
+      <a href="/collections/">Shop all</a>
+      <a href="/customise/">Customise</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <Tools class="in-world" />
+  </div>
+  <ol class="w-dots" aria-label="Seven worlds">
+    {worlds.map((w) => <li><a href={`/worlds/${w.slug}/`} data-portal data-portal-color={w.color} aria-label={w.name} aria-current={w.slug === world.slug ? 'page' : undefined} title={w.name}></a></li>)}
+  </ol>
+</header>

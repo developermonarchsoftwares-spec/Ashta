@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { img } from '../lib';
+---
+<Base title="Our process" description="From choosing your fabric and style to stitching by Ashta's women tailors and delivery to your door.">
+  <PageHero kicker="Behind the scenes" title="Our process" chapter="Start"><p>Made for you, slowly, by a team of women tailors and artisans.</p></PageHero>
+  <section class="section" data-chapter="Steps">
+    <div class="wrap split pin-art">
+      <div>
+        <div class="path" data-draw>
+          <div class="step reveal"><span class="num">1</span><div><h3>Co-create with us</h3><p>Choose your fabric, style, and preferences. Pick the fabric, the pattern and the details that make it yours.</p></div></div>
+          <div class="step reveal"><span class="num">2</span><div><h3>Made for you</h3><p>Crafted by our team of women tailors. Designed and stitched with love.</p></div></div>
+          <div class="step reveal"><span class="num">3</span><div><h3>From us to you</h3><p>Delivered to your doorstep.</p></div></div>
+        </div>
+        <span class="pending">Pending from Ashta: stage-by-stage workshop photographs and film, typical production time, and quality-check steps.</span>
+      </div>
+      <div class="reveal"><div class="arch"><img src={img('2025_11_yukta', 'lg')} alt="A woman in a black ikat kurta standing against brick" loading="lazy" width="1280" height="1920" /></div></div>
+    </div>
+  </section>
+  <section class="section dark" data-chapter="Fabrics">
+    <div class="wrap center">
+      <span class="kicker">Fabrics we work with</span>
+      <h2>Ajrakh · Handloom khaddar · Ikat · Indigo · Kalamkari</h2>
+      <p>As listed across the current collections. Each has its own page of pieces to explore.</p>
+      <div class="btn-row" style="justify-content:center"><a class="btn solid" href="/collections/">Browse by collection</a></div>
+    </div>
+  </section>
+</Base>

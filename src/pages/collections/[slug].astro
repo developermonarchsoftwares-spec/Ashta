@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Motifs from '../../components/Motifs.astro';
+import { collections, groupLabel, img, inCollection, inr } from '../../lib';
+import { tamilNames } from '../../config';
+
+export function getStaticPaths() {
+  return collections.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = inCollection(c);
+const fabrics = [...new Set(items.map((p) => p.fabric).filter(Boolean))] as string[];
+---
+<Base title={c.name} description={`${c.name} by Ashta. ${c.tagline}.`} image={c.hero ? img(c.hero, 'lg') : undefined}>
+  <PageHero kicker={groupLabel[c.group]} title={c.name} ta={tamilNames[c.slug]}>
+    <p>{c.tagline}</p>
+  </PageHero>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter by fabric">
+          {fabrics.length > 1 && <button class="chip" data-filter="all" aria-pressed="true">All</button>}
+          {fabrics.length > 1 && fabrics.map((f) => <button class="chip" data-filter={f} aria-pressed="false">{f}</button>)}
+        </div>
+        <div style="display:flex;gap:1rem;align-items:center">
+          <span class="note" data-count aria-live="polite">{items.length} pieces</span>
+          <label class="sr-only" for="sort">Sort</label>
+          <select class="sort" id="sort" data-sort>
+            <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+      {items.some((p) => p.madeToOrder) && <p class="note" style="margin-bottom:1.4rem">Photos for made-to-order pieces may show the fabric. Choose your style and size when you order.</p>}
+      <div class="grid" data-grid>
+        {items.map((p, i) => (
+          <a class="card" data-card data-i={i} data-fabric={p.fabric ?? ''} data-price={p.price ?? ''} data-name={p.name} href={`/products/${p.slug}/`}>
+            <div class={`ph${p.images.length ? '' : ' none'}`}>
+              {p.images.length ? <img src={img(p.images[0])} alt={`${p.name}`} loading="lazy" width="640" height="960" /> : <Motifs kind="lamp" />}
+              {p.madeToOrder && <span class="tag">Made to order</span>}
+            </div>
+            <h3>{p.name}</h3>
+            <div class="meta"><span>{p.fabric ?? p.tagline.slice(0, 40)}</span><span>{inr(p.price)}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

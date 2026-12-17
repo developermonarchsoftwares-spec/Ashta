@@ -1,0 +1,30 @@
+/* play layer: the realm toy, card exploration and discoveries */
+/* cards: a second view where one exists, and a closer look at the cloth */
+.wc-ph { position: relative; overflow: hidden; }
+.wc-ph img.alt { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s var(--ease); }
+@media (hover: hover) { .wc-link:hover .wc-ph img.alt { opacity: 1; } }
+.wc-link:focus-visible .wc-ph img.alt { opacity: 1; }
+.wcard.lensed .wc-ph { cursor: move; touch-action: none; box-shadow: 0 0 0 3px var(--w-a); }
+.wcard.lensed .wc-ph img { scale: 2.6; transform-origin: var(--lx, 50%) var(--ly, 50%); transition: scale .35s var(--ease); }
+.wcard.lensed .wc-ph img.alt { opacity: 0; }
+.wc-lens { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; transition: transform .2s var(--ease); }
+.wc-lens svg { width: 19px; height: 19px; }
+.wc-lens:hover { transform: rotate(-12deg) scale(1.08); }
+.wc-lens[aria-pressed='true'] { background: var(--w-a); color: var(--w-on-a); }
+.wc-act button:active, .sizes button:active { transform: scale(.93); }
+
+/* discoveries */
+button.wchap-mark { border: 0; padding: 0; width: 64px; height: 44px; background-color: transparent; cursor: pointer; transition: transform .25s var(--ease); }
+button.wchap-mark:hover, button.wchap-mark:focus-visible { transform: scale(1.3) rotate(-5deg); }
+button.wchap-mark:not(.found) { animation: hint 3.6s ease-in-out infinite; }
+[data-layout='gallery'] button.wchap-mark { display: block; }
+@keyframes hint { 0%, 82%, 100% { scale: 1; } 90% { scale: 1.18; } }
+.wfact { list-style: none; margin: .7rem 0 0; padding: .8rem 1rem; border-top: 1px solid var(--w-a); font-size: .9rem; color: var(--w-ink); display: grid; gap: .35rem; max-width: 36ch; }
+.wfact[hidden] { display: none; }
+[data-layout='rhythm'] .wfact { grid-column: 1 / -1; }
+.w-found { margin-top: 1rem; }
+
+.fx-fly { position: fixed; z-index: 390; object-fit: cover; border-radius: 40% 60% 50% 50%; pointer-events: none; box-shadow: 0 20px 30px -12px rgba(0, 0, 0, .45); }
+.fx-burst { position: fixed; z-index: 390; width: 32px; height: 12px; background: var(--chap) center / contain no-repeat; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { button.wchap-mark:not(.found) { animation: none; } }

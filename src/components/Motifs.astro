@@ -1,0 +1,54 @@
+---
+/** Small reusable SVG motifs. `kind`: kolam | lotus | lamp | moon | finial */
+interface Props { kind: 'kolam' | 'lotus' | 'lamp' | 'moon' | 'finial'; class?: string; lit?: boolean }
+const { kind, class: cls = '', lit = false } = Astro.props;
+---
+{kind === 'kolam' && (
+  <svg class={`kolam ${cls}`} viewBox="0 0 600 28" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      {Array.from({ length: 12 }, (_, i) => (
+        <g transform={`translate(${i * 50 + 25} 14)`}>
+          <path d="M-14 0 Q0 -14 14 0 Q0 14 -14 0 Z" />
+          <path d="M0 -10 Q8 0 0 10 Q-8 0 0 -10" />
+          <circle cx="-22" cy="0" r="1.6" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </g>
+  </svg>
+)}
+{kind === 'lotus' && (
+  <svg class={`lotus ${cls}`} viewBox="0 0 80 60" aria-hidden="true" focusable="false">
+    <g fill="currentColor">
+      <path d="M40 8 C50 22 50 40 40 52 C30 40 30 22 40 8Z" />
+      <path d="M40 52 C22 50 8 40 4 26 C20 26 34 36 40 52Z" opacity=".85" />
+      <path d="M40 52 C58 50 72 40 76 26 C60 26 46 36 40 52Z" opacity=".85" />
+      <path d="M40 52 C26 54 14 52 6 46 C18 40 32 42 40 52Z" opacity=".6" />
+      <path d="M40 52 C54 54 66 52 74 46 C62 40 48 42 40 52Z" opacity=".6" />
+    </g>
+  </svg>
+)}
+{kind === 'lamp' && (
+  <svg class={`lamp-svg ${cls}${lit ? ' lit' : ''}`} viewBox="0 0 80 120" aria-hidden="true" focusable="false">
+    <path class="flame" d="M40 8 C52 24 50 40 40 46 C30 40 28 24 40 8Z" />
+    <path class="flame-core" d="M40 22 C45 30 44 38 40 41 C36 38 35 30 40 22Z" />
+    <g fill="currentColor">
+      <path d="M10 52 Q40 72 70 52 L62 66 Q40 78 18 66 Z" />
+      <rect x="37" y="68" width="6" height="22" />
+      <ellipse cx="40" cy="92" rx="14" ry="4" />
+      <path d="M18 112 Q40 94 62 112 Z" />
+    </g>
+  </svg>
+)}
+{kind === 'moon' && (
+  <svg class={`moon-svg ${cls}`} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <circle cx="50" cy="50" r="44" fill="currentColor" />
+    <g fill="var(--night)" opacity=".16">
+      <circle cx="34" cy="38" r="9" /><circle cx="62" cy="58" r="12" /><circle cx="52" cy="26" r="5" />
+    </g>
+  </svg>
+)}
+{kind === 'finial' && (
+  <svg class={`finial ${cls}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <g fill="currentColor"><path d="M20 2 L24 14 L20 12 L16 14Z" /><circle cx="20" cy="20" r="5" /><path d="M8 34 Q20 18 32 34Z" /></g>
+  </svg>
+)}

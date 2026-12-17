@@ -1,0 +1,3 @@
+# Redirects for hosts that read a _redirects file (Netlify, Cloudflare Pages).
+# UNVERIFIED: the old product URL shape /product/<slug> is taken from the README; confirm against the live store before launch.
+/product/*  /products/:splat  301

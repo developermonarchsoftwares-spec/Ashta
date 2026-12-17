@@ -1,0 +1,58 @@
+---
+import { worlds } from '../worlds';
+import { site } from '../config';
+import WorldScene from './WorldScene.astro';
+const current = Astro.props.world as string | undefined;
+---
+<div id="portal" class="portal" hidden aria-hidden="true"></div>
+<div id="shell-live" class="sr-only" aria-live="polite"></div>
+<script type="application/json" id="shell-config" set:html={JSON.stringify({ whatsapp: site.whatsapp })} />
+
+<aside id="worlds-panel" class="panel panel-worlds" role="dialog" aria-modal="true" aria-label="Choose a world" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel-body">
+    <div class="panel-head"><h2>Seven worlds</h2><button type="button" class="x" data-close aria-label="Close world selector">Close</button></div>
+    <p class="note">Your bag and saved pieces travel with you.</p>
+    <ul class="wlist">
+      {worlds.map((w) => (
+        <li>
+          <a href={`/worlds/${w.slug}/`} data-portal data-portal-color={w.color} data-wl={w.slug} aria-current={current === w.slug ? 'page' : undefined}>
+            <span class="wthumb"><WorldScene scene={w.scene} uid={`sw-${w.slug}`} /></span>
+            <span class="wtext"><b>{w.name}</b><small>{w.concept}</small></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="wback" href="/" data-portal data-portal-color="#11173a">Back to the world selector</a>
+  </div>
+</aside>
+
+<aside id="search" class="panel panel-search" role="dialog" aria-modal="true" aria-label="Search pieces" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel-body">
+    <div class="panel-head"><h2>Search</h2><button type="button" class="x" data-close aria-label="Close search">Close</button></div>
+    <label class="sr-only" for="search-input">Search by name, fabric or collection</label>
+    <input id="search-input" data-autofocus type="search" placeholder="Name, fabric or collection" autocomplete="off" />
+    <ul id="search-results" class="results"></ul>
+    <p class="note"><a href="/collections/">Shop all collections</a></p>
+  </div>
+</aside>
+
+<aside id="cart" class="panel panel-cart" role="dialog" aria-modal="true" aria-label="Your bag" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel-body">
+    <div class="panel-head"><h2>Your bag</h2><button type="button" class="x" data-close aria-label="Close bag">Close</button></div>
+    <ul id="bag-list" class="bag-list"></ul>
+    <div class="bag-foot">
+      <p class="bag-sum"><span>Total before delivery</span><b id="bag-total">₹ 0</b></p>
+      <p class="note">Delivery cost, timing and payment are confirmed by Ashta when you order. Online payment on this site is not switched on yet.</p>
+      <a id="bag-wa" class="btn ink" href="#" target="_blank" rel="noopener" hidden>Send this order on WhatsApp</a>
+      <button id="bag-copy" class="btn ink" type="button" hidden>Copy order message</button>
+      <textarea id="bag-msg" rows="6" readonly hidden aria-label="Order message"></textarea>
+      <a id="bag-store" class="btn" href={site.currentStore} target="_blank" rel="noopener" hidden>Check out on our current store</a>
+      {!site.whatsapp && <span class="pending">Ashta’s WhatsApp number is still to be added. Copy the message and send it to Ashta on Instagram or by email once published.</span>}
+    </div>
+    <h3 class="saved-h">Saved pieces</h3>
+    <ul id="saved-list" class="saved-list"></ul>
+  </div>
+</aside>

@@ -1,0 +1,2659 @@
+{
+ "products": [
+  {
+   "slug": "arakku-ajarkh-kurta",
+   "name": "Arakku Ajarkh Kurta",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Arakku",
+   "images": [
+    "2026_04_145"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ]
+   }
+  },
+  {
+   "slug": "irul-ajarkh-kurta",
+   "name": "Irul Ajarkh Kurta",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Irul",
+   "images": [
+    "2026_04_147"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ]
+   }
+  },
+  {
+   "slug": "avuri-ajarkh-kurta",
+   "name": "Avuri Ajarkh Kurta",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Avuri",
+   "images": [
+    "2026_04_146"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ]
+   }
+  },
+  {
+   "slug": "velli-ajrakh-kurta",
+   "name": "Velli Ajrakh Kurta",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Velli",
+   "images": [
+    "2026_04_148"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "irul-ajrakh-shirt",
+   "name": "Irul Ajrakh Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Irul",
+   "images": [
+    "2026_04_147"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "avuri-ajrakh-shirt",
+   "name": "Avuri Ajrakh Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Avuri",
+   "images": [
+    "2026_04_146"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "velli-ajrakh-shirt",
+   "name": "Velli Ajrakh Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Velli",
+   "images": [
+    "2026_04_148"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "irul-ajrakh-kurta",
+   "name": "Irul Ajrakh Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Irul",
+   "images": [
+    "2026_04_147"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "avuri-ajrakh-kurta",
+   "name": "Avuri Ajrakh Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Avuri",
+   "images": [
+    "2026_04_146"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "velli-ajarkh-kurta",
+   "name": "Velli Ajarkh Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Velli",
+   "images": [
+    "2026_04_148"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "arakku-ajrakh-kurta",
+   "name": "Arakku Ajrakh Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Arakku",
+   "images": [
+    "2026_04_145"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "arakku-ajrakh-shirt",
+   "name": "Arakku Ajrakh Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1650,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ajrakh",
+   "pattern": "Arakku",
+   "images": [
+    "2026_04_145"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "pournami-indigo-crop-top",
+   "name": "Pournami Indigo Crop Top",
+   "group": "women",
+   "collection": "premi",
+   "tagline": "",
+   "description": "",
+   "price": 1150,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": null,
+   "images": [
+    "2026_03_pournami"
+   ],
+   "sizeChart": "2026_03_premi-c",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "lengths": [
+     "As a Blouse",
+     "As a Top"
+    ]
+   }
+  },
+  {
+   "slug": "vazhi-kalamkari-crop-top",
+   "name": "Vazhi Kalamkari Crop Top",
+   "group": "women",
+   "collection": "premi",
+   "tagline": "",
+   "description": "",
+   "price": 1150,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vazhi",
+   "images": [],
+   "sizeChart": "2026_03_premi-c-1",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "lengths": [
+     "As a Blouse",
+     "As a Top"
+    ]
+   }
+  },
+  {
+   "slug": "kodu-kalamkari-kurta",
+   "name": "Kodu Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kaadu",
+   "images": [
+    "2026_03_140"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "paruththi-kalamkari-kurta",
+   "name": "Paruththi Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Paruththi",
+   "images": [
+    "2026_03_139-1"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "golden-zari-thangam",
+   "name": "Golden Zari - Thangam",
+   "group": "makers",
+   "collection": "veshtigal",
+   "tagline": "Handwoven Veshti",
+   "description": "Handwoven Dhoti, crafted by skilled artisans at Nurpu. Made from high-quality cotton, this dhoti reflects the rich heritage of Tamil Nadu’s handloom weaving. Wearing this timeless piece not only enhances your style but also revives the age-old art of handloom weaving, supporting sustainable craftsmanship and keeping tradition alive for future generations.\n\nSize : 4 meters",
+   "price": 2200,
+   "inStock": false,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "_uploads_2026_03_mwp04634"
+   ],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "vazhi-kalamkari-kurta",
+   "name": "Vazhi Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vazhi",
+   "images": [
+    "2026_03_142"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "silver-zari-velli",
+   "name": "Silver Zari - Velli",
+   "group": "makers",
+   "collection": "veshtigal",
+   "tagline": "",
+   "description": "Handwoven Dhoti, crafted by skilled artisans at Nurpu. Made from high-quality cotton, this dhoti reflects the rich heritage of Tamil Nadu’s handloom weaving. Wearing this timeless piece not only enhances your style but also revives the age-old art of handloom weaving, supporting sustainable craftsmanship and keeping tradition alive for future generations.\n\nSize : 4 meters",
+   "price": 2000,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "_uploads_2026_03_mwp04635-1"
+   ],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "vayal-kalamkari-kurta",
+   "name": "Vayal Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vayal",
+   "images": [
+    "2026_03_141"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "kaadu-kalamkari-kurta",
+   "name": "Kaadu Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kaadu",
+   "images": [
+    "2026_03_143"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "vazhi-kalamkari-shirt",
+   "name": "Vazhi Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vazhi",
+   "images": [
+    "2026_03_27",
+    "2026_03_142",
+    "2026_03_20"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "kaadu-kalamkari-shirt",
+   "name": "Kaadu Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kaadu",
+   "images": [
+    "2026_03_26",
+    "2026_03_143",
+    "2026_03_19"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "paruththi-kalamkari-shirt",
+   "name": "Paruththi Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Paruththi",
+   "images": [
+    "2026_03_15",
+    "2026_03_139-1",
+    "2026_03_22"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "vazhi-kalamkari-dress",
+   "name": "Vazhi Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vazhi",
+   "images": [
+    "2026_03_142"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "paruththi-kalamkari-dress",
+   "name": "Paruththi Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Paruththi",
+   "images": [
+    "2026_03_139-1"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "kaadu-kalamkari-dress",
+   "name": "Kaadu Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kaadu",
+   "images": [
+    "2026_03_143"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "pournami-indigo-top",
+   "name": "Pournami Indigo Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": null,
+   "images": [
+    "2026_03_pournami"
+   ],
+   "sizeChart": "2026_04_yukta-1",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "alai-indigo-top",
+   "name": "Alai Indigo Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Alai",
+   "images": [
+    "2026_03_fabric-cards"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "malai-indigo-top",
+   "name": "Malai Indigo Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Malai",
+   "images": [
+    "2026_03_fabric-cards-2"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "aruvi-indigo-top",
+   "name": "Aruvi Indigo Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Aruvi",
+   "images": [
+    "2026_03_12"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "mazhai-indigo-top",
+   "name": "Mazhai Indigo Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Mazhai",
+   "images": [
+    "2026_03_11"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "kaadu-kalamkari-top",
+   "name": "Kaadu Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kaadu",
+   "images": [
+    "2026_03_1",
+    "2026_03_143"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "vazhi-kalamkari-top",
+   "name": "Vazhi Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vazhi",
+   "images": [
+    "2026_03_6",
+    "2026_03_142"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "paruththi-kalamkari-top",
+   "name": "Paruththi Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Paruththi",
+   "images": [
+    "2026_03_2-1",
+    "2026_03_139-1"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "mei-kalamkari-top",
+   "name": "Mei Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Mei",
+   "images": [
+    "2026_03_4-1",
+    "2026_02_144"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "vayal-kalamkari-top",
+   "name": "Vayal Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vayal",
+   "images": [
+    "2026_03_5",
+    "2026_03_141"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "kodu-kalamkari-top",
+   "name": "Kodu Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kodu",
+   "images": [
+    "2026_03_7",
+    "2026_03_140"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "vayal-kalamkari-dress",
+   "name": "Vayal Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vayal",
+   "images": [
+    "2026_03_141"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "kodu-kalamkari-dress",
+   "name": "Kodu Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kodu",
+   "images": [],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "malai-indigo-dress",
+   "name": "Malai Indigo Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Malai",
+   "images": [
+    "2026_03_fabric-cards-2"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "alai-indigo-dress",
+   "name": "Alai Indigo Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Alai",
+   "images": [
+    "2026_03_fabric-cards"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "mazhai-indigo-dress",
+   "name": "Mazhai Indigo Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Mazhai",
+   "images": [
+    "2026_03_11"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "aruvi-indigo-dress",
+   "name": "Aruvi Indigo Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Aruvi",
+   "images": [
+    "2026_03_12"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "vaanam-ikat-kurta",
+   "name": "Vaanam Ikat Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ikat",
+   "pattern": "Vaanam",
+   "images": [],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "carot-ikat-kurta",
+   "name": "Carot Ikat Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ikat",
+   "pattern": "Carot",
+   "images": [],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "pachchai-ikat-kurta",
+   "name": "Pachchai Ikat Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ikat",
+   "pattern": "Pachchai",
+   "images": [
+    "2026_03_118"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "karuneelam-ikat-kurta",
+   "name": "Karuneelam Ikat Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ikat",
+   "pattern": "Karuneeelam",
+   "images": [],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "pachchai-ikat-shirt",
+   "name": "Pachchai Ikat Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": false,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2026_03_118"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "karuneelam-ikat-shirt",
+   "name": "Karuneelam Ikat Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": false,
+   "fabric": "Ikat",
+   "pattern": "Karuneeelam",
+   "images": [
+    "2026_03_115"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ]
+   }
+  },
+  {
+   "slug": "carot-ikat-shirt",
+   "name": "Carot Ikat Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": false,
+   "fabric": "Ikat",
+   "pattern": "Carot",
+   "images": [
+    "2026_03_fabrics"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "vaanam-ikat-shirt",
+   "name": "Vaanam Ikat Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1500,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Ikat",
+   "pattern": "Vaanam",
+   "images": [
+    "2026_03_fabric-cards-1"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "alai-indigo-shirt",
+   "name": "Alai Indigo Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Alai",
+   "images": [
+    "2026_03_fabric-cards"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "malai-indigo-shirt",
+   "name": "Malai Indigo Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Malai",
+   "images": [],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "aruvi-indigo-kurta",
+   "name": "Aruvi Indigo Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Aruvi",
+   "images": [
+    "2026_03_12"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "aruvi-indigo-shirt",
+   "name": "Aruvi Indigo Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Aruvi",
+   "images": [
+    "2026_03_12"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "mazhai-indigo-shirt",
+   "name": "Mazhai Indigo Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Indigo",
+   "pattern": "Mazhai",
+   "images": [
+    "2026_03_11"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "mann-khaddar-kurta",
+   "name": "Mann Khaddar Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 2200,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Handloom Khaddar",
+   "pattern": null,
+   "images": [
+    "2026_03_14"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "nadhi-khaddar-kurta",
+   "name": "Nadhi Khaddar Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 2200,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Handloom Khaddar",
+   "pattern": "Nadhi",
+   "images": [
+    "2026_03_13"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "mann-khaddar-shirt",
+   "name": "Mann Khaddar Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 2200,
+   "inStock": false,
+   "madeToOrder": true,
+   "fabric": "Handloom Khaddar",
+   "pattern": null,
+   "images": [
+    "2026_03_14"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "nadhi-khaddar-shirt",
+   "name": "Nadhi Khaddar Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 2200,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Handloom Khaddar",
+   "pattern": "Nadhi",
+   "images": [
+    "2026_03_13"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "kannammaa",
+   "name": "Kannammaa",
+   "group": "bestsellers",
+   "collection": null,
+   "tagline": "Mangalagiri Cotton Saree",
+   "description": "கண்ணம்மா • Kannamma \n\na saree that's subtle and sophisticated - Oru SaNa × Pradeep Kumar paatu maari ✨\n\nAll the way from the weavers of Polavaram, Andhra Pradesh.\n\nHandwoven Saree | Mangalagiri cotton with Nizam Border \n\nAvailable colors - Zareena & Selvi",
+   "price": 2400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "dupattas",
+   "name": "Dupattas",
+   "group": "bestsellers",
+   "collection": null,
+   "tagline": "Hand-painted Kalamkari",
+   "description": "Handdrawn & Handpainted • a piece of canvas you could wear 💖\n\nAvailable in three designs -  The மீன்கள், The மயில், The யானை \n\nAll the way from the artisans of Srikalahasti, Andhra Pradesh.\n\nChanderi silk cotton | Zari at the border",
+   "price": 2200,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2026_03_pxl20251023105631448",
+    "2026_03_pxl20251023105526829",
+    "2026_03_pxl20251023105721064",
+    "2026_03_pxl20251023101111641",
+    "2026_03_pxl20251023104614666"
+   ],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "alli-kalamkari-crop-top",
+   "name": "Alli Kalamkari Crop top",
+   "group": "women",
+   "collection": "premi",
+   "tagline": "",
+   "description": "",
+   "price": 1150,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Alli",
+   "images": [
+    "2026_03_9",
+    "2026_02_138"
+   ],
+   "sizeChart": "2026_03_premi-c-1",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "lengths": [
+     "As a Blouse",
+     "As a Top"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "alli-kalamkari-top",
+   "name": "Alli Kalamkari Top",
+   "group": "women",
+   "collection": "yukta",
+   "tagline": "",
+   "description": "",
+   "price": 1800,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Alli",
+   "images": [
+    "2026_02_138"
+   ],
+   "sizeChart": null,
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "vayal-kalamkari-shirt",
+   "name": "Vayal Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Vayal",
+   "images": [
+    "2026_03_25-1",
+    "2026_03_141",
+    "2026_03_18"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "kodu-kalamkari-shirt",
+   "name": "Kodu Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Kodu",
+   "images": [
+    "2026_03_28",
+    "2026_03_140",
+    "2026_03_21"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "mei-kalamkari-dress",
+   "name": "Mei Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Mei",
+   "images": [
+    "2026_02_144"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "alli-kalamkari-dress",
+   "name": "Alli Kalamkari Dress",
+   "group": "women",
+   "collection": "andini",
+   "tagline": "",
+   "description": "",
+   "price": 2100,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Alli",
+   "images": [
+    "2026_02_138"
+   ],
+   "sizeChart": "2026_03_2",
+   "customOptions": {
+    "sleeves_women": [
+     "Sleeveless (Women)",
+     "Half Sleeve (Women)",
+     "Elbow Sleeve (Women)",
+     "3/4th Sleeve (Women)"
+    ],
+    "necklines": [
+     "Boat Neckline",
+     "Round Neckline",
+     "Mandarin Neckline",
+     "V-Neck",
+     "Collar Neckline"
+    ],
+    "styles": [
+     "Box Pleated",
+     "Small Pleated"
+    ],
+    "pockets": [
+     "Pockets"
+    ],
+    "linings": [
+     "Lining"
+    ]
+   }
+  },
+  {
+   "slug": "mei-kalamkari-kurta",
+   "name": "Mei Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": false,
+   "madeToOrder": false,
+   "fabric": "Kalamkari",
+   "pattern": "Mei",
+   "images": [
+    "2026_02_144"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "mei-kalamkari-shirt",
+   "name": "Mei Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": false,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Mei",
+   "images": [
+    "2026_03_24",
+    "2026_02_144",
+    "2026_03_17"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "alli-kalamkari-kurta",
+   "name": "Alli Kalamkari Kurta",
+   "group": "men",
+   "collection": "kurtas",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Alli",
+   "images": [
+    "2026_02_138"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Mandarin"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "alli-kalamkari-shirt",
+   "name": "Alli Kalamkari Shirt",
+   "group": "men",
+   "collection": "shirts",
+   "tagline": "",
+   "description": "",
+   "price": 1550,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": "Kalamkari",
+   "pattern": "Alli",
+   "images": [
+    "2026_03_23",
+    "2026_02_138",
+    "2026_03_16"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  },
+  {
+   "slug": "valli",
+   "name": "Valli",
+   "group": "makers",
+   "collection": "sarees",
+   "tagline": "",
+   "description": "வள்ளி • Valli\n\na saree that's beautiful, timeless and harmonious - \"ஒரு இளையராஜா பாட்டு மாதிரி...\"\n\nAll the way from the weavers of கானாடுகாத்தான், தமிழ்நாடு.\n\nHandwoven Saree | Chettainad Soft Cotton",
+   "price": 1700,
+   "inStock": false,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2025_12_valli",
+    "2025_12_pxl20240401122723285",
+    "2025_12_pxl20240401100753600",
+    "2025_12_pxl20240401124641869",
+    "2025_12_pxl20240401122519073"
+   ],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "rasathi",
+   "name": "Rasathi",
+   "group": "makers",
+   "collection": "sarees",
+   "tagline": "",
+   "description": "ராசாத்தி • Rasathi \n\na saree that's one-of-a-kind, fresh and balanced - \"ஒரு A.R. Rahman பாட்டு மாதிரி...\n\nAll the way from the weavers of கானாடுகாத்தான், தமிழ்நாடு.\n\nHandwoven Saree | Chettainad Kandangi",
+   "price": 1700,
+   "inStock": false,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2025_12_pxl20240402022902127",
+    "2025_12_pxl20240402022214751",
+    "2025_12_pxl202404020254538952",
+    "2025_12_pxl20240402015434090",
+    "2025_12_pxl20240401100933130"
+   ],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "kannamma",
+   "name": "Kannamma",
+   "group": "makers",
+   "collection": "sarees",
+   "tagline": "",
+   "description": "கண்ணம்மா • Kannamma \n\na saree that's subtle and sophisticated - Oru SaNa × Pradeep Kumar paatu maari ✨\n\nAll the way from the weavers of Polavaram, Andhra Pradesh.\n\nHandwoven Saree | Mangalagiri cotton with Nizam Border | PRE-ORDERS ONLY\nFrom the Weavers of Polavaram, Andhra Pradesh\n\nEstimated Delivery Timeline 20-26 working days",
+   "price": 2400,
+   "inStock": true,
+   "madeToOrder": true,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2025_12_kannamma",
+    "2025_12_pxl20251025051753659",
+    "2025_12_pxl20251025060910263",
+    "2025_12_pxl20251025105936892",
+    "2025_12_pxl20251025052400146"
+   ],
+   "sizeChart": null,
+   "customOptions": {}
+  },
+  {
+   "slug": "aazhi",
+   "name": "Aazhi",
+   "group": "bestsellers",
+   "collection": "aazhi",
+   "tagline": "ஆழி • an ode to the கடல் and the காதல் 🌊",
+   "description": "\"Love is indeed boundless. Just like the sea, it knows no end, no boundaries\", the waves said.\n\n\"so love is but the sea?\", I asked.\n\n\"Yes. I am but a form of love, as beautiful and powerful as love itself. For what is the sea, if not love in its purest form?\"\n\nஆழி • an ode to the கடல் and the காதல்\n\nLove is nothing but a wave that walks into your life, makes everything else magical, touches your heart and then stays in your heart forever 🌚🌊\n\nNaturally dyed Indigo on handwoven Khaddar with hand embroidery",
+   "price": 2600,
+   "inStock": true,
+   "madeToOrder": false,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2026_02_pxl20240530115944853-1",
+    "2025_11_002a9733",
+    "2026_02_002a0250",
+    "2026_02_002a9762"
+   ],
+   "sizeChart": "2026_03_kurta",
+   "customOptions": {},
+   "variantNote": "Variant listed on the current store: His white & Her Blue"
+  },
+  {
+   "slug": "thingal",
+   "name": "Thingal",
+   "group": "bestsellers",
+   "collection": "thingal",
+   "tagline": "A design inspired from the moon and its phases - The திங்கள் 🌕✨",
+   "description": "\"how far will you go for love?\", the moon asked.\n\n\"I've got you etched on my heart\", I said.\n\n\"is it so?\" the moon asked.\n\nAppliqué hand embroidery with fabric waste on handwoven Khaddar. From timeless dresses, unisex shirts, to skirts we bring the phases of the moon anywhere you want 😅",
+   "price": 2400,
+   "inStock": true,
+   "madeToOrder": false,
+   "fabric": null,
+   "pattern": null,
+   "images": [
+    "2025_11_pxl20240524023402997",
+    "2025_11_002a9749",
+    "2025_11_pxl20230623095847001-1"
+   ],
+   "sizeChart": "2026_03_satta",
+   "customOptions": {
+    "sleeves": [
+     "Full",
+     "Half"
+    ],
+    "collars": [
+     "Classic",
+     "Mandarin",
+     "Camp"
+    ],
+    "hems": [
+     "Curved",
+     "Straight"
+    ],
+    "pockets": [
+     "Pockets"
+    ]
+   }
+  }
+ ]
+}

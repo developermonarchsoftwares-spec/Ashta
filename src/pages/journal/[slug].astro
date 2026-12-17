@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import journalFile from '../../data/journal.json';
+import { paragraphs } from '../../lib';
+export function getStaticPaths() {
+  return journalFile.entries.filter((s) => s.body).map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<Base title={s.title} header="solid" description={s.excerpt} ogType="article">
+  <div class="border-band"></div>
+  <article class="section tight">
+    <div class="wrap" style="max-width:720px">
+      <p class="breadcrumb"><a href="/journal/">Journal</a> / {s.tag}</p>
+      <h1 style="font-size:clamp(2.4rem,6vw,4rem)">{s.title}</h1>
+      <p class="lead">{s.excerpt}</p>
+      {paragraphs(s.body).map((t) => <p>{t}</p>)}
+    </div>
+  </article>
+</Base>

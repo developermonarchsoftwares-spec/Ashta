@@ -1,0 +1,53 @@
+# Decap CMS configuration. PENDING setup: set `backend.repo` to the real GitHub repo and
+# configure an OAuth provider (see README.md). Until then /admin will not log in.
+backend:
+  name: github
+  repo: OWNER/REPO        # PENDING
+  branch: main
+media_folder: public/media
+public_folder: /media
+site_url: https://www.thisisashta.in
+display_url: https://www.thisisashta.in
+
+collections:
+  - name: journal
+    label: Journal / Stories
+    files:
+      - name: journal
+        label: Journal entries
+        file: src/data/journal.json
+        fields:
+          - label: Entries
+            name: entries
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: URL slug, name: slug, widget: string, hint: "lowercase-with-dashes" }
+              - { label: Tag, name: tag, widget: string, hint: "e.g. Fabric story, Upcycling, Craftsmanship" }
+              - { label: Short intro, name: excerpt, widget: text }
+              - { label: Full story, name: body, widget: text, required: false, hint: "Leave empty to link out instead. Separate paragraphs with a blank line." }
+              - { label: External link, name: url, widget: string, required: false }
+  - name: catalogue
+    label: Products
+    files:
+      - name: products
+        label: All products
+        file: src/data/products.json
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: URL slug, name: slug, widget: string }
+              - { label: Group, name: group, widget: select, options: [women, men, makers, bestsellers] }
+              - { label: Collection slug, name: collection, widget: string, required: false }
+              - { label: Tagline, name: tagline, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - { label: Price (INR), name: price, widget: number, required: false }
+              - { label: In stock, name: inStock, widget: boolean, default: true }
+              - { label: Made to order, name: madeToOrder, widget: boolean, default: false }
+              - { label: Worlds this piece is chosen for, name: worlds, widget: select, multiple: true, required: false, options: [nature, sunset, textile, art, heritage, music, dreamscape], hint: "Optional. Every piece appears in every world; this only moves it to the front of the worlds you tick. Textile and Heritage also pick up pieces by fabric automatically." }
+              - { label: Fabric, name: fabric, widget: string, required: false }
+              - { label: Pattern, name: pattern, widget: string, required: false }

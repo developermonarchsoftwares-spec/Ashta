@@ -1,0 +1,69 @@
+---
+/**
+ * A gopuram skyline silhouette: stacked tiers with lit windows. Original SVG drawing,
+ * used purely as architectural decoration. `fill` is the colour of the ground it rises from.
+ */
+interface Props { fill?: string; glow?: boolean; tall?: boolean }
+const { fill = 'var(--cream)', glow = true, tall = false } = Astro.props;
+
+const towers = [
+  { x: 110, w: 120, h: 112, t: 5 },
+  { x: 330, w: 84, h: 82, t: 4 },
+  { x: 610, w: 190, h: 150, t: 7 },
+  { x: 900, w: 96, h: 92, t: 4 },
+  { x: 1090, w: 130, h: 118, t: 5 },
+];
+const BASE = 170;
+const shapes = towers.map((tw) => {
+  const tierH = tw.h / tw.t;
+  const tiers = Array.from({ length: tw.t }, (_, i) => {
+    const w = tw.w * (1 - i * 0.13);
+    const y = BASE - tierH * (i + 1);
+    return { x: tw.x - w / 2, y, w, h: tierH, ledgeW: w + 10, windows: [-0.28, 0, 0.28].map((k) => tw.x + k * w - 3) };
+  });
+  const top = tiers[tiers.length - 1];
+  return { ...tw, tiers, finialY: top.y };
+});
+---
+<svg class={`skyline${tall ? ' tall' : ''}`} viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <g fill={fill}>
+    {shapes.map((s) => (
+      <g>
+        {s.tiers.map((t) => (
+          <>
+            <rect x={t.x} y={t.y + 2} width={t.w} height={t.h} />
+            <rect x={s.x - t.ledgeW / 2} y={t.y} width={t.ledgeW} height="4" />
+          </>
+        ))}
+        <path d={`M${s.x - 7} ${s.finialY} q7 -14 14 0 z`} />
+        <rect x={s.x - 1} y={s.finialY - 22} width="2" height="12" />
+        <circle cx={s.x} cy={s.finialY - 24} r="2.6" />
+      </g>
+    ))}
+    <rect x="0" y={BASE - 6} width="1200" height="20" />
+    {Array.from({ length: 24 }, (_, i) => (
+      <path d={`M${i * 50 + 6} ${BASE - 6} v-16 q19 -14 38 0 v16 z`} />
+    ))}
+  </g>
+  {glow && (
+    <g class="skyline-windows">
+      {shapes.map((s, si) =>
+        s.tiers.map((t, ti) =>
+          t.windows.map((wx, wi) => (
+            <rect class="win" style={`animation-delay:${((si * 7 + ti * 3 + wi * 5) % 9) * 0.6}s`} x={wx} y={t.y + t.h * 0.3} width="6" height={t.h * 0.42} rx="3" />
+          )),
+        ),
+      )}
+    </g>
+  )}
+</svg>
+
+<style>
+  .skyline { display: block; width: 100%; height: clamp(70px, 14vw, 170px); position: relative; margin-bottom: -2px; }
+  .skyline.tall { height: clamp(110px, 22vw, 260px); }
+  .win { fill: var(--win-fill, var(--lamp)); opacity: 0.85; animation: twinkle 5.4s ease-in-out infinite; }
+  /* Day: windows are unlit, so they stop twinkling and read as shaded openings */
+  :global([data-theme='day']) .win { animation: none; opacity: 0.4; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+  @media (prefers-reduced-motion: reduce) { .win { animation: none; opacity: 0.7; } }
+</style>

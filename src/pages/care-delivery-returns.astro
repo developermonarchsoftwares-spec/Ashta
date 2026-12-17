@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config';
+---
+<Base title="Care, delivery & returns" description="Care, delivery, exchange and returns information for Ashta pieces." noindex>
+  <PageHero kicker="Policies" title="Care, delivery & returns" moon={false}><p>How to look after your Ashta piece, and how orders reach you.</p></PageHero>
+  <section class="section tight">
+    <div class="wrap policy">
+      <span class="pending">Pending from Ashta: care instructions per fabric, delivery areas and times, shipping charges, and the exchange and returns policy. This page is hidden from search engines until the approved text is added.</span>
+      <h2>Care</h2><p class="note">Care instructions will be listed here once Ashta confirms them for each fabric.</p>
+      <h2>Delivery</h2><p class="note">Delivery details will be listed here once confirmed.</p>
+      <h2>Exchange &amp; returns</h2><p class="note">The exchange and returns policy will be published here once confirmed.</p>
+      <p>Until then, please ask us directly: <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>{site.whatsapp && <> or <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></>}.</p>
+    </div>
+  </section>
+</Base>

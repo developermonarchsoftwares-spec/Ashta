@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config';
+---
+<Base title="Contact" description="Contact Ashta, a home-based terrace studio in Coimbatore. Visits by appointment only.">
+  <PageHero kicker="Say hello" title="Contact"><p>We don’t have a store yet. Ashta is a home-based terrace studio. To make every visit meaningful for you and for us, please schedule your visit in advance.</p></PageHero>
+  <section class="section tight">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2 style="font-size:2.2rem">Find us</h2>
+        <p>{site.origin}<br />By appointment only</p>
+        <p>
+          <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a><br />
+          {site.whatsapp && <><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a><br /></>}
+          {site.email && <><a href={`mailto:${site.email}`}>{site.email}</a><br /></>}
+          {site.phone && <><a href={`tel:${site.phone}`}>{site.phone}</a><br /></>}
+          {site.mapsUrl && <a href={site.mapsUrl} target="_blank" rel="noopener">Open in Maps</a>}
+        </p>
+        {(!site.whatsapp || !site.email || !site.phone) && <span class="pending">Pending from Ashta: WhatsApp number, official email, phone and approval to show a map link.</span>}
+        <p style="margin-top:1.5rem" class="note">Delivery, exchange and return information: pending from Ashta.</p>
+      </div>
+      <form class="enquiry" data-whatsapp={site.whatsapp} data-endpoint={site.formEndpoint} data-intro="Hello Ashta, I'd like to get in touch.">
+        <div class="row2">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="notes">Message</label><textarea id="notes" name="notes" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button class="btn ink" type="submit">Send message</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>

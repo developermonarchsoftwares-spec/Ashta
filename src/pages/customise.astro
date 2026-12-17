@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config';
+---
+<Base title="Customise" header="dark" description="Co-create a custom piece with Ashta: choose fabric, style and fit, and tell us what you have in mind.">
+  <PageHero kicker="Co-create with us" title="Made for you"><p>Choose your fabric, style and preferences. We will review your request and come back with what is possible, the price and the timeline.</p></PageHero>
+  <section class="section tight">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2 style="font-size:2.2rem">How it works</h2>
+        <ol style="padding-left:1.2rem;display:grid;gap:.5rem">
+          <li>Tell us what you would like and share your measurements.</li>
+          <li>We review your request together.</li>
+          <li>We confirm feasibility, price and estimated completion time.</li>
+          <li>You confirm, and our women tailors get to work.</li>
+        </ol>
+        <h3 style="margin-top:2rem">What you can shape</h3>
+        <p class="note">As offered on the current store; availability depends on the piece.</p>
+        <ul style="padding-left:1.2rem;display:grid;gap:.3rem">
+          <li>Sizes XS to 2XL, or your own measurements</li>
+          <li>Sleeves: full or half (full sleeves are +₹100 on the current store)</li>
+          <li>Collar: classic, mandarin or camp</li>
+          <li>Hem: curved or straight</li>
+          <li>Pockets, and for dresses: neckline, style and lining</li>
+          <li>Your own old saree or fabric, upcycled into something new</li>
+        </ul>
+        <span class="pending">Pending from Ashta: pricing guidance and typical turnaround for custom orders.</span>
+      </div>
+      <form class="enquiry" data-whatsapp={site.whatsapp} data-endpoint={site.formEndpoint}>
+        <div class="row2">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
+          <div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" required autocomplete="tel" /></div>
+        </div>
+        <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+        <div class="row2">
+          <div class="field"><label for="garment">Garment</label>
+            <select id="garment" name="garment"><option value="">Select</option><option>Shirt</option><option>Kurta</option><option>Dress</option><option>Skirt</option><option>Crop top</option><option>Saree / dupatta</option><option>Upcycle my saree or fabric</option><option>Something else</option></select></div>
+          <div class="field"><label for="fabric">Fabric preference</label><input id="fabric" name="fabric" placeholder="e.g. indigo, ikat, khaddar" /></div>
+        </div>
+        <div class="field"><label for="design">Design requirements</label><textarea id="design" name="design"></textarea></div>
+        <div class="field"><label for="measurements">Measurements (if you have them)</label><input id="measurements" name="measurements" /></div>
+        <div class="field"><label for="notes">Anything else</label><textarea id="notes" name="notes" style="min-height:80px"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button class="btn ink" type="submit">Send enquiry</button>
+        <p class="form-msg" role="status"></p>
+        <p class="note">You can attach reference images in the WhatsApp chat that opens.</p>
+      </form>
+    </div>
+  </section>
+</Base>

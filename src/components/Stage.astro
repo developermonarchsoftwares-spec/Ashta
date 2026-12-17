@@ -1,0 +1,87 @@
+---
+/* The realm itself: a full-screen space you explore. The mechanic is chosen by stage.js; shopping happens in the viewer. */
+import { collections, img, inr, allProducts } from '../lib';
+import { curatedFor, worldPhoto, type World } from '../worlds';
+
+const { w } = Astro.props as { w: World };
+const photo = worldPhoto(w.slug);
+const withImg = allProducts.filter((p) => p.images.length);
+const groups = collections
+  .map((c) => ({
+    name: c.name,
+    line: c.tagline,
+    items: withImg
+      .filter((p) => (c.slug === 'best-sellers' ? p.group === 'bestsellers' : p.group !== 'bestsellers' && p.collection === c.slug))
+      .sort((a, b) => Number(curatedFor(b, w)) - Number(curatedFor(a, w)))
+      .map((p) => ({
+        slug: p.slug, name: p.name, price: p.price, label: inr(p.price) ?? 'Ask for price', col: c.name, line: c.tagline,
+        fabric: p.fabric, pattern: p.pattern, about: p.description, note: (p as { variantNote?: string }).variantNote ?? '',
+        made: p.madeToOrder, stock: p.inStock, sizes: p.group !== 'makers', opts: p.customOptions ?? {},
+        thumb: img(p.images[0]), big: p.images.map((k) => img(k, 'lg')),
+      })),
+  }))
+  .filter((g) => g.items.length);
+
+const verbs: Record<string, string> = {
+  nature: 'Drag to walk through the garden. Pull the leaves aside to see what hangs behind them.',
+  sunset: 'Drag the sun across the sky. Each piece comes into its colour where the light reaches it.',
+  textile: 'Grab the cloth and draw it aside. The pieces hang behind it.',
+  art: 'Drag to walk down the gallery. Choose a work on either wall.',
+  heritage: 'Open the doors of the colonnade. A piece waits behind each one.',
+  music: 'Spin the ring. The piece at the top is the one playing.',
+  dreamscape: 'Drag to look around, drift closer, and step through an arch to another collection.',
+};
+---
+<section class={`stage stage-${w.slug}`} data-stage={w.slug} aria-labelledby="w-title">
+  <div class="st-back" style={photo ? `background-image:url(${photo})` : undefined} aria-hidden="true"></div>
+  <div class="st-field" data-field></div>
+
+  <div class="st-top">
+    <h1 id="w-title">{w.name}</h1>
+    <p class="st-how">{verbs[w.slug]}</p>
+    {w.slug === 'music' && (
+      <div class="sound" role="group" aria-label="Optional sound">
+        <button type="button" id="snd-toggle" aria-pressed="false">Sound off</button>
+        <label class="sr-only" for="snd-mood">Sound mood</label>
+        <select id="snd-mood"><option value="drone">Slow drone</option><option value="pluck">Plucked strings</option></select>
+        <input id="snd-vol" type="range" min="0" max="100" value="40" aria-label="Volume" />
+      </div>
+    )}
+  </div>
+
+  <div class="st-bar">
+    <nav class="st-cols" aria-label="Collections">
+      {groups.map((g, i) => <button type="button" data-col={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name}</button>)}
+    </nav>
+    <div class="st-nav">
+      <button type="button" data-page="-1" aria-label="Previous pieces">‹</button>
+      <span data-pageno aria-live="polite"></span>
+      <button type="button" data-page="1" aria-label="More pieces">›</button>
+      <button type="button" class="st-list" data-list aria-expanded="false" aria-controls="pieces">List every piece</button>
+    </div>
+  </div>
+
+  <dialog class="viewer" data-viewer aria-labelledby="v-name">
+    <button type="button" class="v-x" data-vclose aria-label="Close">×</button>
+    <div class="v-art">
+      <div class="v-shot" data-vshot><img alt="" data-vimg /></div>
+      <div class="v-thumbs" data-vthumbs></div>
+    </div>
+    <div class="v-info" data-card>
+      <p class="v-col" data-vcol></p>
+      <h2 id="v-name" data-vname></h2>
+      <p class="v-price" data-vprice></p>
+      <dl data-vfacts></dl>
+      <fieldset class="v-sizes" data-vsizes><legend>Size</legend></fieldset>
+      <div class="v-opts" data-vopts></div>
+      <div class="v-act">
+        <button type="button" class="v-add" data-vadd>Add to bag</button>
+        <button type="button" class="wc-heart" data-vfav aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="v-say" data-vsay role="status"></p>
+      <p class="v-links"><a data-vlink>Full details</a><button type="button" data-vbag>Open bag</button></p>
+      <div class="v-step"><button type="button" data-vstep="-1">Previous piece</button><button type="button" data-vstep="1">Next piece</button></div>
+    </div>
+  </dialog>
+  <script type="application/json" data-stage-data set:html={JSON.stringify(groups).replace(/</g, '\\u003c')}></script>
+</section>

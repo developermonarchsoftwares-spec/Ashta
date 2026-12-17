@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlasterBackdrop from '../../components/plaster/PlasterBackdrop';
+---
+<Base title="Plaster wall hero (preview)" description="Preview of a WebGL plaster-relief hero background." header="solid" noindex>
+  <section class="plaster-hero">
+    <!-- fallback + frame: pure CSS gradient, visible before (or without) WebGL -->
+    <PlasterBackdrop client:only="react" />
+    <div class="plaster-copy">
+      <p class="plaster-kicker">Coimbatore</p>
+      <h1>Designed &amp; stitched with love.</h1>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .plaster-hero {
+    position: relative; min-height: calc(100svh - 76px); display: grid; place-items: center; overflow: hidden; isolation: isolate;
+    background: linear-gradient(180deg, #ffd6b8 0%, #e8a5a0 55%, #6e5a7e 130%);
+    color: #2a1f2d;
+  }
+  /* soft violet vignette at the edges; the centre stays clear for the headline */
+  .plaster-hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(110, 90, 126, .32) 130%);
+  }
+  .plaster-copy { position: relative; z-index: 2; text-align: center; padding: 2rem 1.25rem; max-width: min(100%, 60rem); }
+  .plaster-copy h1 { font-family: var(--f-display); font-weight: 500; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: 1.02; color: #2a1f2d; margin: 0; text-wrap: balance; }
+  .plaster-kicker { font: 700 .78rem/1 var(--f-body); letter-spacing: .24em; text-transform: uppercase; color: #2a1f2d; margin: 0 auto 1.2rem; }
+</style>

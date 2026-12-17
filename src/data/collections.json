@@ -1,0 +1,51 @@
+[
+ {
+  "slug": "andini",
+  "name": "Andini",
+  "group": "women",
+  "tagline": "Comfortable Dresses that come with POCKETS",
+  "hero": "2025_11_andini"
+ },
+ {
+  "slug": "yukta",
+  "name": "Yukta",
+  "group": "women",
+  "tagline": "Kurtas that will fit you just right",
+  "hero": "2025_11_yukta"
+ },
+ {
+  "slug": "premi",
+  "name": "Premi",
+  "group": "women",
+  "tagline": "Crop Tops",
+  "hero": "2025_11_premi"
+ },
+ {
+  "slug": "shirts",
+  "name": "Shirts",
+  "group": "men",
+  "tagline": "Shirts that you'll fall in love with",
+  "hero": "2025_11_dev-shirts"
+ },
+ {
+  "slug": "kurtas",
+  "name": "Kurtas",
+  "group": "men",
+  "tagline": "Casual and the most comfortable kurtas",
+  "hero": "2025_11_dev-kurtas"
+ },
+ {
+  "slug": "sarees",
+  "name": "Sarees",
+  "group": "makers",
+  "tagline": "Handwoven sarees, made with makers",
+  "hero": "2025_12_valli"
+ },
+ {
+  "slug": "veshtigal",
+  "name": "Veshtigal",
+  "group": "makers",
+  "tagline": "Handwoven veshtis",
+  "hero": "_uploads_2026_03_mwp04634"
+ }
+]

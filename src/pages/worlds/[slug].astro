@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stage from '../../components/Stage.astro';
+import '../../styles/play.css';
+import '../../styles/stage.css';
+import { worlds, piecesFor, curatedFor, type World } from '../../worlds';
+import { collectionOf, collections, img, inr } from '../../lib';
+
+export function getStaticPaths() {
+  return worlds.map((w) => ({ params: { slug: w.slug }, props: { w } }));
+}
+const { w } = Astro.props as { w: World };
+const { curated, all } = piecesFor(w);
+const hasCurated = curated.length > 0;
+const next = worlds[(w.no) % worlds.length];
+const sizes = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
+const chips = [...new Set(all.map((p) => collectionOf(p)?.name).filter(Boolean))] as string[];
+const tally: Record<string, number> = {};
+for (const p of all) if (p.fabric) tally[p.fabric] = (tally[p.fabric] ?? 0) + 1;
+const fabrics = Object.entries(tally).sort((x, y) => y[1] - x[1]);
+const showFabrics = w.slug === 'textile' || w.slug === 'heritage';
+const card = (p: (typeof all)[number], i: number) => {
+  const buyable = p.inStock && Boolean(p.price);
+  const needsSize = p.group !== 'makers';
+  return { p, i, buyable, needsSize, col: collectionOf(p)?.name ?? '' };
+};
+const cards = all.map(card);
+/* chapters: one per collection, in catalogue order; chosen pieces come first inside each. Same products, never copied. */
+const chapters = collections
+  .map((c) => ({ c, items: cards.filter((x) => x.col === c.name).sort((a, b) => Number(curatedFor(b.p, w)) - Number(curatedFor(a.p, w))) }))
+  .filter((g) => g.items.length);
+/* what a discovery reveals: only what the catalogue records */
+const facts = (items: ReturnType<typeof card>[]) => {
+  const fab: Record<string, number> = {};
+  const necks = new Set<string>();
+  const sleeves = new Set<string>();
+  for (const { p } of items) {
+    if (p.fabric) fab[p.fabric] = (fab[p.fabric] ?? 0) + 1;
+    for (const [k, v] of Object.entries((p.customOptions ?? {}) as Record<string, string[]>)) {
+      for (const o of v) (k.startsWith('neck') ? necks : k.startsWith('sleeve') ? sleeves : new Set()).add(o.replace(/ \((Women|Men)\)/, ''));
+    }
+  }
+  const made = items.filter((x) => x.p.madeToOrder).length;
+  return [
+    Object.keys(fab).length ? `Fabrics: ${Object.entries(fab).map(([f, n]) => `${f} (${n})`).join(', ')}` : '',
+    made ? `${made} of ${items.length} made to order` : '',
+    necks.size ? `Necklines you can choose: ${[...necks].join(', ')}` : '',
+    sleeves.size ? `Sleeves you can choose: ${[...sleeves].join(', ')}` : '',
+  ].filter(Boolean);
+};
+---
+<Base world={w.slug} title={w.name} description={`${w.name}: ${w.concept} ${w.blurb} Shop Ashta's real catalogue inside this world.`} image={img(curated[0]?.images[0] ?? all[0]?.images[0], 'lg')}>
+  <div class="world" data-layout={w.layout} data-world-page={w.slug}>
+    <Stage w={w} />
+
+    <section class="w-pieces" id="pieces" aria-labelledby="w-pieces-h">
+      <div class="w-wrap">
+        <div class="w-pieces-h">
+          <h2 id="w-pieces-h">{hasCurated ? 'Chosen for this world' : 'The pieces'}</h2>
+          <p class="w-note">
+            {hasCurated
+              ? `${w.rule ?? 'Pieces chosen by Ashta for this world.'} ${curated.length} of ${all.length} pieces are chosen here. They are grouped by collection, chosen pieces first.`
+              : `All ${all.length} pieces are shown. Ashta has not chosen pieces for this world yet, so it shows the full catalogue, grouped by collection.`}
+          </p>
+        </div>
+        {showFabrics && fabrics.length > 0 && (
+          <ul class="w-facts" aria-label="Fabrics named in the catalogue">
+            {fabrics.map(([f, n]) => <li>{f} · {n}</li>)}
+          </ul>
+        )}
+        <div class="w-chips" role="group" aria-label="Filter by collection">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          {chips.map((c) => <button type="button" data-filter={c} aria-pressed="false">{c}</button>)}
+        </div>
+        <p class="w-found w-note" data-found aria-live="polite"></p>
+        <div class="w-track">
+          <div class="w-gallery" data-gallery>
+            {chapters.map(({ c, items }) => (
+              <>
+                <header class="wchap" data-chap={c.name}>
+                  {facts(items).length > 0
+                    ? <button type="button" class="wchap-mark" data-find={c.slug} aria-expanded="false" aria-label={`Details about ${c.name}`}></button>
+                    : <span class="wchap-mark" aria-hidden="true"></span>}
+                  <h3 class="wchap-name">{c.name}</h3>
+                  <p class="wchap-line">{c.tagline}</p>
+                  <span class="wchap-n">{items.length} {items.length === 1 ? 'piece' : 'pieces'}</span>
+                  {facts(items).length > 0 && <ul class="wfact" hidden>{facts(items).map((f) => <li>{f}</li>)}</ul>}
+                </header>
+                {items.map(({ p, i, buyable, needsSize, col }) => (
+              <article class="wcard" data-card data-curated={curatedFor(p, w) ? '1' : '0'} data-col={col} style={`--i:${i}`} data-slug={p.slug} data-name={p.name} data-price={p.price ?? ''} data-img={img(p.images[0])}>
+                <a class="wc-link" href={`/products/${p.slug}/`}>
+                  <span class="wc-ph"><img src={img(p.images[0])} alt={p.name} loading="lazy" width="640" height="960" />{p.images[1] && <img class="alt" src={img(p.images[1])} alt="" loading="lazy" width="640" height="960" />}</span>
+                  <span class="wc-body">
+                    <h3 class="wc-name">{p.name}</h3>
+                    <span class="wc-meta"><span>{p.fabric ?? col}</span><span>{inr(p.price) ?? 'Ask for price'}</span></span>
+                  </span>
+                </a>
+                <div class="wc-act">
+                  {buyable
+                    ? (needsSize
+                      ? <button type="button" class="wc-add" data-quick aria-expanded="false">Choose size</button>
+                      : <button type="button" class="wc-add" data-size="-">Add to bag</button>)
+                    : <span class="wc-na">{p.inStock ? 'Ask us about this piece' : 'Currently unavailable'}</span>}
+                  <button type="button" class="wc-lens" data-lens aria-pressed="false" aria-label={`Look closer at ${p.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm4.4 10.4 4.6 4.6M8 10.5h5M10.5 8v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+                  <button type="button" class="wc-heart" data-fav={p.slug} data-name={p.name} aria-pressed="false" aria-label={`Save: ${p.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+                </div>
+                {buyable && needsSize && <div class="sizes" hidden role="group" aria-label={`Size for ${p.name}`}>{sizes.map((s) => <button type="button" data-size={s}>{s}</button>)}</div>}
+              </article>
+                ))}
+              </>
+            ))}
+          </div>
+        </div>
+        <p class="w-note" style="margin-top:2.5rem">Made-to-order pieces can be cut to your measurements. Sizes and options are confirmed on the product page and by Ashta. <a href="/customise/">Customise a piece</a></p>
+      </div>
+    </section>
+
+    <section class="w-next" aria-labelledby="w-next-h">
+      <div class="w-wrap">
+        <h2 id="w-next-h">Keep exploring. Your bag comes with you.</h2>
+        <div class="row">
+          <a class="big" href={`/worlds/${next.slug}/`} data-portal data-portal-color={next.color}>Enter {next.name}</a>
+          <a class="ghost" href="/" data-portal data-portal-color="#11173a">All seven worlds</a>
+          <a class="ghost" href="/collections/">Shop all</a>
+          <a class="ghost" href="/contact/">Contact</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../../scripts/world-fx.js';
+  import '../../scripts/play.js';
+  import '../../scripts/stage.js';
+</script>

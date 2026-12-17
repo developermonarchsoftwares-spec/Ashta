@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import journalFile from '../../data/journal.json';
+const journal = journalFile.entries;
+import { site } from '../../config';
+---
+<Base title="Journal" description="Stories from Ashta: fabrics, upcycling, craftsmanship and the people behind the clothes.">
+  <PageHero kicker="Stories" title="Journal"><p>Fabric stories, upcycling, craftsmanship and the people behind the clothes.</p></PageHero>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="stories">
+        {journal.map((s) => (
+          <article class="story">
+            <span class="kicker">{s.tag}</span>
+            <h3>{s.title}</h3>
+            <p>{s.excerpt}</p>
+            {s.body
+              ? <a class="btn ink" href={`/journal/${s.slug}/`}>Read</a>
+              : <a class="btn" href={s.url || site.instagram} target="_blank" rel="noopener">Read on Instagram</a>}
+          </article>
+        ))}
+      </div>
+      <p class="note" style="margin-top:2.5rem">New stories are added by Ashta through the admin and appear here automatically.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Skyline from './Skyline.astro';
+import Motifs from './Motifs.astro';
+import DayLayers from './DayLayers.astro';
+interface Props { kicker?: string; title: string; ta?: string; moon?: boolean; fill?: string; chapter?: string }
+const { kicker, title, ta, moon = true, fill = 'var(--cream)', chapter } = Astro.props;
+---
+<section class="page-hero" data-chapter={chapter}>
+  <DayLayers />
+  {moon && <Motifs kind="moon" class="moon" />}
+  <div class="wrap">
+    {kicker && <span class="kicker">{kicker}</span>}
+    {ta && <p class="ta" style="color:var(--accent);font-size:clamp(1.6rem,4vw,2.6rem);margin:0">{ta}</p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <Skyline fill={fill} />
+</section>
