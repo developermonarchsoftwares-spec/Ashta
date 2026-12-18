@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Motifs from '../components/Motifs.astro';
 import { site } from '../config';
 import { THEME } from '../theme-config';
 import { themeBoot } from '../theme-boot';
@@ -8,6 +7,7 @@ import Tools from '../components/Tools.astro';
 import ShellPanels from '../components/ShellPanels.astro';
 import WorldHeader from '../components/WorldHeader.astro';
 import '../styles/worlds.css';
+import '../styles/atelier.css';
 import { worldBySlug, type WorldSlug } from '../worlds';
 
 interface Props {
@@ -99,6 +99,7 @@ const org = {
         <a class="brand" href="/" aria-label="Ashta, home">
           <img src="/logo.png" alt="" width="52" height="46" />
           <b>Ashta</b>
+          <span class="ta" lang="ta">{site.nameTamil}</span>
         </a>
         <Tools class="in-bar" />
         <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -118,21 +119,33 @@ const org = {
     <main id="main"><slot /></main>
     <ShellPanels world={world} />
     <footer class="site-footer">
-      <div class="border-band" style="position:absolute;inset:0 0 auto 0"></div>
-      <div class="wrap">
-        <Motifs kind="lotus" class="lotus" />
-        <p class="big ta">{site.nameTamil}</p>
-        <p class="big">Ashta</p>
-        <p style="margin-inline:auto;opacity:.8">A homegrown clothing brand for those who seek a deeper connection between what they wear and the world they live in.</p>
-        <div class="foot-links">
-          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a href={site.instagram} rel="noopener" target="_blank">Instagram {site.instagramHandle}</a>
+      <div class="border-band" aria-hidden="true"></div>
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <p class="foot-mark"><span class="ta" lang="ta">{site.nameTamil}</span><span>Ashta</span></p>
+          <p>A homegrown clothing brand for those who seek a deeper connection between what they wear and the world they live in.</p>
+          <p class="foot-where">{site.origin}. Studio visits by appointment only.</p>
         </div>
-        <div class="foot-links foot-legal" aria-label="Policies">
+        <nav class="foot-col" aria-label="Shop">
+          <h2>Shop</h2>
+          <a href="/collections/">All collections</a>
+          <a href="/collections/best-sellers/">Best sellers</a>
+          <a href="/customise/">Make something for you</a>
+        </nav>
+        <nav class="foot-col" aria-label="The house">
+          <h2>The house</h2>
+          {nav.filter((n) => ['/house/', '/story/', '/sustainability/', '/process/', '/journal/'].includes(n.href)).map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+        <nav class="foot-col" aria-label="Help">
+          <h2>Help</h2>
+          <a href="/contact/">Contact</a>
           {policies.map((n) => <a href={n.href}>{n.label}</a>)}
-        </div>
-        <p class="note" style="margin-inline:auto;color:var(--on-night);opacity:.75">{site.origin} · Studio visits by appointment only</p>
+          <a href={site.instagram} rel="noopener" target="_blank">Instagram {site.instagramHandle}</a>
+        </nav>
+      </div>
+      <div class="wrap foot-base">
         <small>© Studio Ashta Pvt Ltd. All rights reserved.</small>
+        <small>{site.tagline}</small>
       </div>
     </footer>
     <script src="../scripts/world.js"></script>
@@ -140,6 +153,4 @@ const org = {
   </body>
 </html>
 
-<style is:global>
-  .lotus { width: 64px; margin: 0 auto 1rem; color: var(--gold); }
-</style>
+

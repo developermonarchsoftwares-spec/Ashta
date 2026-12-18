@@ -1,0 +1,65 @@
+---
+/**
+ * The collections as an editorial index: big names in a list, with the collection's photograph
+ * shown beside it (desktop) as you hover or focus a row. Used on Home and /collections/.
+ */
+import { collections, groupLabel, img, inCollection, inr } from '../lib';
+const order = ['women', 'men', 'makers', 'bestsellers'];
+const label: Record<string, string> = { ...groupLabel, makers: 'Made with makers' };
+const groups = order
+  .map((g) => ({
+    g,
+    rows: collections.filter((c) => c.group === g).map((c) => {
+      const items = inCollection(c);
+      const prices = items.map((p) => p.price).filter((n): n is number => Boolean(n));
+      return { c, count: items.length, from: prices.length ? Math.min(...prices) : null };
+    }),
+  }))
+  .filter((x) => x.rows.length);
+const first = groups[0].rows[0].c;
+---
+<div class="cindex" data-cindex>
+  <div>
+    {groups.map(({ g, rows }) => (
+      <div class="cgroup">
+        <h3>{label[g]}</h3>
+        <ul>
+          {rows.map(({ c, count, from }) => (
+            <li class="crow">
+              <a href={`/collections/${c.slug}/`} data-preview={c.slug}>
+                {c.hero && <img class="thumb" src={img(c.hero)} alt="" width="64" height="80" loading="lazy" />}
+                <span class="cname">{c.name}</span>
+                <span class="cline">{c.tagline}</span>
+                <span class="cmeta"><span class="num">{count} {count === 1 ? 'piece' : 'pieces'}</span>{from && <span class="num">from {inr(from)}</span>}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <figure class="cpreview" aria-hidden="true">
+    {groups.flatMap((x) => x.rows).filter(({ c }) => c.hero).map(({ c }) => (
+      <img src={img(c.hero, 'lg')} alt="" data-for={c.slug} class={c.slug === first.slug ? 'on' : undefined} loading="lazy" width="1280" height="1600" />
+    ))}
+    <figcaption data-cap>{first.name}</figcaption>
+  </figure>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cindex]').forEach((root) => {
+    const imgs = [...root.querySelectorAll<HTMLImageElement>('.cpreview img')];
+    const cap = root.querySelector('[data-cap]');
+    const show = (a: HTMLElement) => {
+      const slug = a.dataset.preview;
+      if (!imgs.some((i) => i.dataset.for === slug)) return;
+      imgs.forEach((i) => i.classList.toggle('on', i.dataset.for === slug));
+      root.querySelectorAll('[data-on]').forEach((x) => x.removeAttribute('data-on'));
+      a.setAttribute('data-on', '');
+      if (cap) cap.textContent = a.querySelector('.cname')?.textContent ?? '';
+    };
+    root.querySelectorAll<HTMLElement>('[data-preview]').forEach((a) => {
+      a.addEventListener('pointerenter', () => show(a));
+      a.addEventListener('focus', () => show(a));
+    });
+  });
+</script>

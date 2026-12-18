@@ -1,47 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import Skyline from '../components/Skyline.astro';
+import BlockPrint from '../components/BlockPrint.astro';
 import Motifs from '../components/Motifs.astro';
-import DayLayers from '../components/DayLayers.astro';
 import { site, tamilNames } from '../config';
 import { collections, groupLabel, img, inCollection } from '../lib';
 
-// Decorative sky dots keep to bands that sit clear of the headline and copy: a strip above the text,
-// plus (desktop only) the open sky to the right of the text column.
-const stars = Array.from({ length: 46 }, (_, i) => {
-  const top = i % 3 === 0;
-  return { x: top ? (i * 37 + 11) % 100 : 58 + ((i * 37 + 11) % 40), y: top ? 11 + ((i * 53 + 7) % 9) : 11 + ((i * 53 + 7) % 50), side: !top, d: ((i * 13) % 40) / 10 };
-});
-const flies = Array.from({ length: 14 }, (_, i) => ({ x: `${60 + ((i * 29 + 6) % 36)}%`, y: `${50 + ((i * 17) % 42)}%`, t: `${11 + (i % 5) * 2}s`, dl: `${(i % 7) * 1.7}s` }));
 const heroImg = '2025_11_pxl20230623095847001-1';
 
 ---
 <Base title="The house of Ashta" header="dark">
-  <!-- 1 · Hero: dusk at the temple -->
-  <section class="hero" aria-labelledby="hero-title" data-chapter="Dusk">
-    <div class="sky" aria-hidden="true"></div>
-    <DayLayers hero />
-    <div class="stars" aria-hidden="true">{stars.map((s) => <i class={s.side ? 'side' : undefined} style={`left:${s.x}%;top:${s.y}%;animation-delay:${s.d}s`}></i>)}</div>
-    <Motifs kind="moon" class="moon" />
-    <div class="fireflies" aria-hidden="true">{flies.map((f) => <span style={`--x:${f.x};--y:${f.y};--t:${f.t};--dl:${f.dl}`}></span>)}</div>
-
-    <div class="hero-grid">
-      <div>
-        <span class="kicker">Coimbatore · a passion project since 2019</span>
-        <h1 id="hero-title"><span class="ta">{site.nameTamil}</span>Ashta</h1>
+  <!-- 1 · Opening -->
+  <section class="house-hero" aria-labelledby="hero-title" data-chapter="Opening">
+    <BlockPrint fade="left" />
+    <div class="wrap house-grid">
+      <div class="house-copy">
+        <span class="kicker">Coimbatore, a passion project since 2019</span>
+        <h1 id="hero-title"><span class="ta" lang="ta">{site.nameTamil}</span>Ashta</h1>
         <p class="sub">{site.tagline}.</p>
-        <p style="margin-top:1.2rem;opacity:.85">{site.strap} Welcome to the journey of a passion project slowly becoming a brand.</p>
+        <p>{site.strap} Welcome to the journey of a passion project slowly becoming a brand.</p>
         <div class="btn-row">
           <a class="btn solid" href="#chambers">Enter the collections</a>
-          <a class="btn" href="/customise/">Make something for you</a>
+          <a class="text-link" href="/customise/">Make something for you</a>
         </div>
       </div>
-      <div class="hero-art">
-        <div class="arch"><img src={img(heroImg, 'lg')} alt="A cream shirt with the phases of the moon appliquéd down the front, hung against terracotta brick" width="1280" height="1920" fetchpriority="high" /></div>
-      </div>
+      <figure class="house-photo">
+        <img src={img(heroImg, 'lg')} alt="A cream shirt with the phases of the moon appliquéd down the front, hung against terracotta brick" width="1280" height="1920" fetchpriority="high" />
+      </figure>
     </div>
-    <div class="skyline-wrap"><Skyline fill="var(--cream)" tall /></div>
-    <span class="scroll-cue" aria-hidden="true">Scroll to wander in</span>
   </section>
 
   <!-- 2 · Intro -->
@@ -174,3 +160,7 @@ const heroImg = '2025_11_pxl20230623095847001-1';
     </div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/blockprint.js';
+</script>

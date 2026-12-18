@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Motifs from '../../components/Motifs.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { allProducts, collectionOf, img, inCollection, inr, paragraphs, groupLabel } from '../../lib';
 import { site, tamilNames } from '../../config';
 
@@ -26,14 +27,13 @@ const ld = {
 };
 ---
 <Base title={p.name} header="solid" description={p.tagline || `${p.name} by Ashta${p.fabric ? `, in ${p.fabric}` : ''}.`} image={p.images[0] ? img(p.images[0], 'lg') : undefined} ogType="product" jsonLd={ld} inherit>
-  <div class="border-band"></div>
-  <section class="section tight">
+  <section class="pdp-wrap">
     <div class="wrap">
       <p class="breadcrumb"><a href="/collections/">Collections</a> / {col ? <a href={`/collections/${col.slug}/`}>{col.name}</a> : groupLabel[p.group]} / {p.name}</p>
       <div class="pdp">
         <div class="gallery">
           <div class="main">
-            {p.images.length ? <img data-main src={img(p.images[0], 'lg')} alt={p.name} width="1280" height="1920" fetchpriority="high" /> : <div style="display:grid;place-items:center;height:100%;color:var(--gold)"><Motifs kind="lamp" class="" /></div>}
+            {p.images.length ? <img data-main src={img(p.images[0], 'lg')} alt={p.name} width="1280" height="1600" fetchpriority="high" /> : <div style="display:grid;place-items:center;height:100%;color:var(--gold)"><Motifs kind="lamp" class="" /></div>}
           </div>
           {p.images.length > 1 && (
             <div class="thumbs">
@@ -43,12 +43,19 @@ const ld = {
           {!p.images.length && <p class="note" style="margin-top:.8rem">Photographs for this piece are being added.</p>}
         </div>
         <div class="pdp-info">
-          {tamilNames[p.slug] && <p class="ta" style="color:var(--brick);font-size:1.6rem;margin:0">{tamilNames[p.slug]}</p>}
-          <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{p.name}</h1>
-          {p.tagline && <p class="lead" style="margin-bottom:.4rem">{p.tagline}</p>}
+          {tamilNames[p.slug] && <p class="ta pdp-ta" lang="ta">{tamilNames[p.slug]}</p>}
+          <h1>{p.name}</h1>
+          {p.tagline && <p class="lead">{p.tagline}</p>}
           {inr(p.price) && <p class="price">{inr(p.price)}</p>}
           {p.variantNote && <p class="note">{p.variantNote}</p>}
-          <span class={`stock${p.inStock ? '' : ' out'}`}>{p.inStock ? (p.madeToOrder ? 'Available · made to order' : 'In stock') : 'Currently unavailable'}</span>
+          <span class={`stock${p.inStock ? '' : ' out'}`}>{p.inStock ? (p.madeToOrder ? 'Available, made to order' : 'In stock') : 'Currently unavailable'}</span>
+          {(p.fabric || p.pattern || col) && (
+            <dl class="ticket">
+              {p.fabric && (<><dt>Cloth</dt><dd>{p.fabric}</dd></>)}
+              {p.pattern && (<><dt>Print</dt><dd>{p.pattern}</dd></>)}
+              {col && (<><dt>Collection</dt><dd><a href={`/collections/${col.slug}/`}>{col.name}</a></dd></>)}
+            </dl>
+          )}
           {canBuy ? (
             <form class="size-pick" data-pdp data-slug={p.slug} data-name={p.name} data-price={p.price} data-img={img(p.images[0])} data-needs-size={p.group !== 'makers' ? '1' : '0'}>
               {p.group !== 'makers' && (
@@ -70,14 +77,14 @@ const ld = {
           ) : (
             <p class="note">{p.inStock ? 'Ask us for the price of this piece.' : 'This piece is currently unavailable.'}</p>
           )}
-          <div class="btn-row">
-            <a class="btn" href={buyUrl} target="_blank" rel="noopener">Order on our current store</a>
-            <a class="btn" href={waUrl} target="_blank" rel="noopener">Ask about this piece</a>
+          <div class="pdp-alt">
+            <a class="text-link" href={buyUrl} target="_blank" rel="noopener">Order on our current store</a>
+            <a class="text-link" href={waUrl} target="_blank" rel="noopener">Ask about this piece</a>
           </div>
-          {p.description && <div class="desc" style="margin-top:1.6rem">{paragraphs(p.description).map((t) => <p>{t}</p>)}</div>}
+          {p.description && <div class="desc">{paragraphs(p.description).map((t) => <p>{t}</p>)}</div>}
           <div class="spec">
             <details open>
-              <summary>Fabric & details</summary>
+              <summary>Fabric and details</summary>
               <dl>
                 {p.fabric && (<><dt>Fabric</dt><dd>{p.fabric}</dd></>)}
                 {p.pattern && (<><dt>Pattern</dt><dd>{p.pattern}</dd></>)}
@@ -86,12 +93,12 @@ const ld = {
               </dl>
             </details>
             <details>
-              <summary>Size & fit</summary>
-              <p class="note" style="margin-top:.6rem">Sizes on the current store run XS to 2XL, and many pieces can be made to your measurements.</p>
+              <summary>Size and fit</summary>
+              <p class="note" style="margin-top:.2rem">Sizes on the current store run XS to 2XL, and many pieces can be made to your measurements.</p>
               {p.sizeChart && <a href={img(p.sizeChart, 'lg')} target="_blank" rel="noopener"><img src={img(p.sizeChart)} alt={`Size chart for ${p.name}`} loading="lazy" style="max-width:340px;margin-top:.6rem" /></a>}
             </details>
             <details>
-              <summary>Care, delivery & returns</summary>
+              <summary>Care, delivery and returns</summary>
               <span class="pending">Pending from Ashta: care instructions, delivery times and the returns policy. Please ask us on WhatsApp until this is published.</span>
               <p class="note" style="margin-top:.6rem"><a href="/care-delivery-returns/">Care, delivery &amp; returns</a></p>
             </details>
@@ -101,16 +108,14 @@ const ld = {
     </div>
   </section>
   {related.length > 0 && (
-    <section class="section tight paper">
+    <section class="related">
       <div class="wrap">
-        <span class="kicker">From the same chamber</span>
+        <div class="related-head">
+          <h2>More from {col?.name ?? 'Ashta'}</h2>
+          {col && <a class="text-link" href={`/collections/${col.slug}/`}>See the whole collection</a>}
+        </div>
         <div class="grid">
-          {related.map((r) => (
-            <a class="card" href={`/products/${r.slug}/`}>
-              <div class="ph"><img src={img(r.images[0])} alt={r.name} loading="lazy" width="640" height="960" /></div>
-              <h3>{r.name}</h3><div class="meta"><span>{r.fabric ?? ''}</span><span>{inr(r.price)}</span></div>
-            </a>
-          ))}
+          {related.map((r) => <ProductCard p={r} />)}
         </div>
       </div>
     </section>

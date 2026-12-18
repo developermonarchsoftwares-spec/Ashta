@@ -1,28 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import { collections, groupLabel, img, inCollection } from '../../lib';
-import { tamilNames } from '../../config';
-const groups = ['bestsellers', 'women', 'men', 'makers'];
+import CollectionIndex from '../../components/CollectionIndex.astro';
 ---
 <Base title="Collections" description="Explore Ashta's collections: Andini, Yukta, Premi, shirts, kurtas, handwoven sarees and veshtis, and our best sellers.">
-  <PageHero kicker="Every piece, in its own chamber" title="Collections">
+  <PageHero title="Collections">
     <p>Women, men and pieces made with makers. Each collection has its own story, fabrics and cut.</p>
   </PageHero>
-  {groups.map((g) => (
-    <section class="section tight" style={g === 'men' ? 'background:var(--paper)' : ''}>
-      <div class="wrap">
-        <span class="kicker">{groupLabel[g]}</span>
-        <div class="grid">
-          {collections.filter((c) => c.group === g).map((c) => (
-            <a class="card" href={`/collections/${c.slug}/`}>
-              <div class="ph">{c.hero ? <img src={img(c.hero)} alt="" loading="lazy" width="640" height="960" /> : null}</div>
-              <h3>{c.name}{tamilNames[c.slug] ? <span class="ta" style="font-size:.85em;color:var(--brick)"> · {tamilNames[c.slug]}</span> : ''}</h3>
-              <div class="meta"><span>{c.tagline}</span><span>{inCollection(c).length}</span></div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  ))}
+  <section class="section c-index-page">
+    <div class="wrap"><CollectionIndex /></div>
+  </section>
 </Base>

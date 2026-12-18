@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Motifs from '../../components/Motifs.astro';
+import BlockPrint from '../../components/BlockPrint.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { collections, groupLabel, img, inCollection, inr } from '../../lib';
 import { tamilNames } from '../../config';
 
@@ -11,39 +11,52 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const items = inCollection(c);
 const fabrics = [...new Set(items.map((p) => p.fabric).filter(Boolean))] as string[];
+const prices = items.map((p) => p.price).filter((n): n is number => Boolean(n));
+const lo = prices.length ? Math.min(...prices) : null;
+const hi = prices.length ? Math.max(...prices) : null;
+const made = items.filter((p) => p.madeToOrder).length;
 ---
 <Base title={c.name} description={`${c.name} by Ashta. ${c.tagline}.`} image={c.hero ? img(c.hero, 'lg') : undefined}>
-  <PageHero kicker={groupLabel[c.group]} title={c.name} ta={tamilNames[c.slug]}>
-    <p>{c.tagline}</p>
-  </PageHero>
-  <section class="section tight">
-    <div class="wrap">
-      <div class="toolbar">
+  <section class="c-hero">
+    <div class="c-hero-text">
+      <BlockPrint fade="left" />
+      <p class="crumbs"><a href="/collections/">Collections</a> / {groupLabel[c.group]}</p>
+      {tamilNames[c.slug] && <p class="ta page-hero-ta" lang="ta">{tamilNames[c.slug]}</p>}
+      <h1>{c.name}</h1>
+      <p class="tagline">{c.tagline}</p>
+      <dl class="c-facts">
+        <div><dt>Pieces</dt><dd class="num">{items.length}</dd></div>
+        {lo && <div><dt>Price</dt><dd class="num">{lo === hi ? inr(lo) : `${inr(lo)} to ${inr(hi)}`}</dd></div>}
+        {fabrics.length > 0 && <div><dt>Cloth</dt><dd>{fabrics.join(', ')}</dd></div>}
+        {made > 0 && <div><dt>Making</dt><dd>{made === items.length ? 'Made to order' : `${made} made to order`}</dd></div>}
+      </dl>
+    </div>
+    {c.hero && <figure><img src={img(c.hero, 'lg')} alt="" width="1280" height="1920" fetchpriority="high" /></figure>}
+  </section>
+  <section class="shop">
+    <div class="toolbar">
+      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between">
         <div class="chips" role="group" aria-label="Filter by fabric">
           {fabrics.length > 1 && <button class="chip" data-filter="all" aria-pressed="true">All</button>}
           {fabrics.length > 1 && fabrics.map((f) => <button class="chip" data-filter={f} aria-pressed="false">{f}</button>)}
         </div>
-        <div style="display:flex;gap:1rem;align-items:center">
-          <span class="note" data-count aria-live="polite">{items.length} pieces</span>
+        <div style="display:flex;gap:1.4rem;align-items:center">
+          <span class="note num" data-count aria-live="polite">{items.length} pieces</span>
           <label class="sr-only" for="sort">Sort</label>
           <select class="sort" id="sort" data-sort>
             <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option>
           </select>
         </div>
       </div>
-      {items.some((p) => p.madeToOrder) && <p class="note" style="margin-bottom:1.4rem">Photos for made-to-order pieces may show the fabric. Choose your style and size when you order.</p>}
+    </div>
+    <div class="wrap">
+      {made > 0 && <p class="shop-note">Photos for made-to-order pieces may show the fabric. You choose the style and size when you order.</p>}
       <div class="grid" data-grid>
-        {items.map((p, i) => (
-          <a class="card" data-card data-i={i} data-fabric={p.fabric ?? ''} data-price={p.price ?? ''} data-name={p.name} href={`/products/${p.slug}/`}>
-            <div class={`ph${p.images.length ? '' : ' none'}`}>
-              {p.images.length ? <img src={img(p.images[0])} alt={`${p.name}`} loading="lazy" width="640" height="960" /> : <Motifs kind="lamp" />}
-              {p.madeToOrder && <span class="tag">Made to order</span>}
-            </div>
-            <h3>{p.name}</h3>
-            <div class="meta"><span>{p.fabric ?? p.tagline.slice(0, 40)}</span><span>{inr(p.price)}</span></div>
-          </a>
-        ))}
+        {items.map((p, i) => <ProductCard p={p} i={i} data />)}
       </div>
     </div>
   </section>
 </Base>
+<script>
+  import '../../scripts/blockprint.js';
+</script>
