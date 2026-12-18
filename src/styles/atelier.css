@@ -259,3 +259,180 @@ p { text-wrap: pretty; }
   .house-grid { grid-template-columns: 1fr; }
   .house-photo { max-width: 26rem; }
 }
+
+/* =====================================================================
+   Inner pages: story, process, sustainability, customise, contact,
+   journal, policies, 404 and the rest of the house. These rules restyle
+   the shared building blocks from global.css so every page speaks the
+   same language as the home, collection and product pages.
+   ===================================================================== */
+
+/* ---------- Rhythm and type ---------- */
+.section :where(h2) { font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.022em; max-width: 18ch; margin-bottom: .45em; }
+.section :where(h3) { font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -.01em; }
+.center h2 { margin-inline: auto; }
+.center .btn-row { justify-content: center; }
+.lead { font: italic 400 clamp(1.25rem, 2.2vw, 1.7rem)/1.38 var(--f-display); max-width: 34ch; }
+.center .lead { margin-inline: auto; }
+.note { color: var(--muted); font-size: .9rem; }
+.dark .note, .dark-2 .note, .page-hero .note { color: inherit; opacity: .78; }
+.tall-quote { font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; }
+.sign { font-size: 1rem; opacity: .85; }
+.sign em { font-family: var(--f-display); font-size: 1.15em; }
+
+/* One block, alone: the section ornament that replaces the lotus and kolam */
+.mark { display: block; width: 46px; height: 46px; margin: 0 auto 1.6rem; background: var(--brick); -webkit-mask: var(--block) center / 100% no-repeat; mask: var(--block) center / 100% no-repeat; }
+.dark .mark, .dark-2 .mark { background: var(--accent); }
+
+/* Notes still waiting on Ashta: quiet, but plainly marked */
+.pending { display: block; width: fit-content; max-width: 62ch; margin-top: 1.8rem; padding: .75rem 1rem; border: 0; border-left: 2px solid var(--lamp); border-radius: 0; background: color-mix(in srgb, var(--lamp) 13%, transparent); color: inherit; font-size: .86rem; line-height: 1.5; }
+.center .pending { margin-inline: auto; text-align: left; }
+
+/* ---------- Photographs in split sections ---------- */
+.arch { border-radius: 2px; box-shadow: none; background: var(--plaster); }
+.arch::after { content: ''; position: absolute; inset: auto 0 0 0; height: 10px; background:
+  linear-gradient(var(--brick), var(--brick)) 0 0 / 100% 2px no-repeat,
+  repeating-linear-gradient(90deg, var(--lamp) 0 7px, transparent 7px 13px) 0 5px / 100% 2px no-repeat,
+  var(--deep); }
+.split .arch { aspect-ratio: 4 / 5; max-width: 460px; }
+@media (max-width: 800px) { .split .arch { max-width: 30rem; } }
+
+/* ---------- Steps and milestones ---------- */
+.path { margin-top: 2.6rem; }
+.path::before { left: 0; top: .3rem; bottom: .3rem; border-left: 1px solid var(--hair); }
+.path[data-draw]::after { left: 0; top: .3rem; bottom: .3rem; border-left: 1px solid var(--brick); }
+.step { grid-template-columns: 5.6rem minmax(0, 1fr); gap: .5rem; padding-bottom: 2.6rem; }
+.step:last-child { padding-bottom: 0; }
+.step .num { width: auto; height: auto; display: block; place-items: unset; padding-left: 1.4rem; border-radius: 0; background: none; box-shadow: none; color: var(--brick); font: italic 500 2.3rem/1 var(--f-display); }
+.step.on .num { background: none; box-shadow: none; color: var(--brick); }
+.step h3 { margin: .25rem 0 .3em; }
+.step p { margin: 0; }
+.step .note { display: block; margin-top: .45rem; }
+.dark .step .num, .dark-2 .step .num { color: var(--accent); }
+
+/* ---------- Names and lists set as type ---------- */
+.people { display: flex; flex-wrap: wrap; gap: .3rem 0; margin-top: 2rem; }
+.people span { border: 0; border-radius: 0; padding: 0; font: 400 clamp(1.45rem, 2.6vw, 2.15rem)/1.35 var(--f-display); letter-spacing: -.01em; }
+.people span:not(:last-child)::after, .fabric-list li:not(:last-child)::after { content: ''; display: inline-block; width: .42em; height: .42em; margin: 0 .7em; vertical-align: .12em; background: var(--accent); -webkit-mask: var(--block) center / 100% no-repeat; mask: var(--block) center / 100% no-repeat; }
+.paper .people span:not(:last-child)::after, .section:not(.dark):not(.dark-2) .fabric-list li:not(:last-child)::after { background: var(--brick); }
+.fabric-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 0; margin: 0 auto 1.4rem; padding: 0; max-width: 24ch; }
+.fabric-list li { font: 400 clamp(2rem, 4.6vw, 3.8rem)/1.15 var(--f-display); letter-spacing: -.02em; }
+.facts { gap: 1.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--hair-on); }
+.facts div b { font: 400 clamp(3rem, 6vw, 4.6rem)/1 var(--f-display); letter-spacing: -.03em; }
+.facts div span { display: block; margin-top: .4rem; font-size: .92rem; letter-spacing: 0; text-transform: none; opacity: .82; }
+
+/* ---------- Forms: customise and contact ---------- */
+.form-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.form-aside h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.form-aside h3 { font-size: 1.45rem; margin: 2.6rem 0 .35rem; }
+.form-aside .note { margin-bottom: .9rem; }
+.steps-list { list-style: none; counter-reset: s; margin: 1.4rem 0 0; padding: 0; border-top: 1px solid var(--hair); }
+.steps-list li { counter-increment: s; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding: .9rem 0; border-bottom: 1px solid var(--hair); }
+.steps-list li::before { content: counter(s); font: italic 500 1.35rem/1.2 var(--f-display); color: var(--brick); }
+.shape-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.shape-list li { position: relative; padding-left: 1.4rem; }
+.shape-list li::before { content: ''; position: absolute; left: 0; top: .5em; width: .55rem; height: .55rem; background: var(--brick); -webkit-mask: var(--block) center / 100% no-repeat; mask: var(--block) center / 100% no-repeat; }
+.addr { font: italic 400 1.35rem/1.4 var(--f-display); }
+.contact-links { display: grid; gap: .45rem; }
+.contact-links br { display: none; }
+.contact-links a { width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.contact-links a:hover { text-decoration-color: var(--brick); }
+
+form.enquiry { max-width: none; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--deep); color: var(--ink); }
+.row2 { gap: 1.5rem; }
+.field { gap: .3rem; }
+.field label { font: 500 .9rem/1.3 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.field input, .field select, .field textarea { padding: .7rem 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); border-radius: 0; background: transparent; color: var(--ink); font-size: 1.02rem; transition: border-color .2s; }
+.field textarea { min-height: 7.5rem; line-height: 1.5; }
+.field textarea[rows] { min-height: 4.5rem; }
+.field select { -webkit-appearance: none; appearance: none; padding-right: 1.6rem; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23221d19' stroke-width='1.4'/%3E%3C/svg%3E") right .2rem center / 11px 8px no-repeat; }
+.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.field input:hover, .field select:hover, .field textarea:hover { border-bottom-color: var(--ink); }
+.field :is(input, select, textarea):focus-visible { outline: none; box-shadow: 0 1px 0 0 var(--brick); border-bottom-color: var(--brick); }
+.field :is(input, textarea):user-invalid { border-bottom-color: var(--brick); }
+form.enquiry .btn { justify-self: start; margin-top: .4rem; }
+form.enquiry .note { margin: 0; }
+.form-msg { margin: 0; min-height: 1.5em; font-size: .95rem; }
+@media (max-width: 860px) { .form-split { grid-template-columns: 1fr; } }
+
+/* ---------- Journal ---------- */
+.stories { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--hair); }
+.story { position: relative; display: grid; grid-template-columns: minmax(9rem, 2fr) minmax(0, 7fr) auto; grid-template-areas: 'tag title go' 'tag text go'; gap: .5rem clamp(1.5rem, 4vw, 3.5rem); align-items: baseline; padding: clamp(1.8rem, 3.5vw, 2.8rem) 0; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: none; }
+.story::before { display: none; }
+.story .kicker { grid-area: tag; margin: 0; }
+.story h2 { grid-area: title; margin: 0; font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 22ch; }
+.story h2 a { text-decoration: none; transition: color .25s; }
+.story h2 a::after { content: ''; position: absolute; inset: 0; }
+.story h2 a:focus-visible { outline: none; box-shadow: none; }
+.story:has(a:focus-visible) { outline: 2px solid var(--deep); outline-offset: 4px; }
+.story p { grid-area: text; margin: 0; color: var(--muted); max-width: 60ch; }
+.story-go { grid-area: go; align-self: center; font-size: .92rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; white-space: nowrap; }
+.story:hover h2 a { color: var(--brick); }
+.journal-note { margin-top: 2.5rem; }
+@media (max-width: 720px) {
+  .story { grid-template-columns: 1fr; grid-template-areas: 'tag' 'title' 'text' 'go'; }
+  .story-go { justify-self: start; margin-top: .6rem; }
+}
+
+.article-head { position: relative; background: var(--night); color: var(--on-night); padding: calc(var(--hdr) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(2.5rem, 5vw, 4rem); }
+.article-head .breadcrumb { color: inherit; opacity: .78; margin-bottom: 1.6rem; }
+.article-head h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .98; letter-spacing: -.025em; max-width: 16ch; margin-bottom: .35em; }
+.article-head .lead { max-width: 40ch; opacity: .9; margin: 0; }
+.article-body { width: min(40rem, 100% - 2.5rem); padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6rem); font-size: 1.12rem; line-height: 1.75; }
+.article-back { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--hair); }
+
+/* ---------- Policies ---------- */
+.policy { max-width: 44rem; }
+.policy h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 2.6rem 0 .5rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); }
+.policy ul { padding-left: 1.1rem; display: grid; gap: .6rem; max-width: 62ch; }
+.policy a { text-decoration-thickness: 1px; text-underline-offset: .3em; }
+
+/* ---------- The house: collections behind doors ---------- */
+.h-origin { padding-top: clamp(3rem, 6vw, 5rem); }
+.h-chambers { padding-top: 0; }
+.h-chambers .border-band { margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+.h-cloth { padding-top: clamp(2rem, 4vw, 3rem); }
+.chambers { gap: clamp(1.4rem, 3vw, 2.4rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.chamber .frame { aspect-ratio: 4 / 5; border-radius: 2px; box-shadow: none; }
+.chamber .door { background-color: var(--deep); background-image: none; }
+.chamber .door::before { content: ''; position: absolute; inset: 0; background: var(--lamp); opacity: .2; -webkit-mask: var(--block) 0 0 / 36px 36px repeat; mask: var(--block) 0 0 / 36px 36px repeat; }
+.chamber .door.l { border-right: 1px solid color-mix(in srgb, var(--lamp) 45%, transparent); }
+.chamber .door.r { border-left: 1px solid color-mix(in srgb, var(--lamp) 45%, transparent); }
+.chamber .label { inset: auto 0 1.2rem 0; }
+.chamber .label > * { background: var(--deep); padding: .2rem .8rem; }
+.chamber .label b { font-weight: 400; text-shadow: none; color: #ece7dc; }
+.chamber .label .ta { color: var(--lamp); }
+.chamber .cap { text-align: left; margin-top: 1rem; }
+.chamber .cap strong { font-weight: 400; font-size: 1.55rem; letter-spacing: -.01em; }
+.chamber .cap em { margin-top: .4rem; font: italic 500 1rem/1.3 var(--f-display); letter-spacing: 0; text-transform: none; }
+
+/* Lamps, lantern and the chapter rail */
+.lamp-btn { border-radius: 2px; }
+.lamp-btn .title { font: italic 500 1.15rem/1.2 var(--f-display); letter-spacing: 0; text-transform: none; }
+.lamp-text p { font-weight: 400; }
+.honest { border-radius: 0; border-color: var(--hair-on); border-left: 2px solid var(--accent); text-align: left; }
+.scene-hint { font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.lantern { margin: 0; border-radius: 2px; box-shadow: none; }
+.lantern figcaption { font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.fabric-note { color: inherit; }
+.tag { border-radius: 0; letter-spacing: 0; text-transform: none; font-size: .78rem; }
+.read-bar { height: 2px; background: var(--lamp); }
+@media (min-width: 1280px) {
+  .rail { border-radius: 2px; background: color-mix(in srgb, var(--deep) 90%, transparent); border-color: color-mix(in srgb, #ece7dc 20%, transparent); }
+  .rail-label { border-radius: 2px; letter-spacing: 0; text-transform: none; font-size: .82rem; }
+}
+
+/* ---------- Controls in the seven worlds and the shell panels ----------
+   Each world keeps its palette, type and layout; only the controls are
+   squared off so they feel cut from the same cloth as the rest of the site. */
+.wc-add, .wc-heart, .sizes button, .w-chips button, .w-go, .w-next a.big, .w-next a.ghost, .w-facts li,
+.sound button, .sound select, .st-nav button, .a-walk button, .m-turn button, .d-moves button, .t-draw, .h-all,
+.w-nav a, .x, .qty button, .v-x, #search-input { border-radius: 2px; }
+.wc-add, .w-chips button, .st-nav button, .x { letter-spacing: .01em; }
+.wc-name { letter-spacing: -.01em; }
+.w-next h2 { letter-spacing: -.015em; }
+.qty button:hover, .x:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+/* A piece with no photograph yet: one printed block on the cotton ground */
+.card .ph:not(:has(img)), .gallery .main:not(:has(img)) { display: grid; place-items: center; }
+.card .ph .mark, .gallery .main .mark { margin: 0; width: 56px; height: 56px; opacity: .55; }
+.btn-row { align-items: center; gap: .9rem 1.6rem; }

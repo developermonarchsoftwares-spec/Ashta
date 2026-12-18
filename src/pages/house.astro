@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Skyline from '../components/Skyline.astro';
 import BlockPrint from '../components/BlockPrint.astro';
 import Motifs from '../components/Motifs.astro';
 import { site, tamilNames } from '../config';
@@ -31,7 +30,7 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   </section>
 
   <!-- 2 · Intro -->
-  <section class="section" style="padding-top:2rem" data-chapter="Origin">
+  <section class="section h-origin" data-chapter="Origin">
     <div class="wrap split">
       <div class="reveal">
         <span class="kicker">Slow, homegrown, made for you</span>
@@ -45,13 +44,12 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   </section>
 
   <!-- 3 · Chambers -->
-  <section class="section dark" id="chambers" style="padding-top:0" data-chapter="Collections">
-    <div class="border-band" style="margin-bottom:clamp(3rem,6vw,5rem)"></div>
+  <section class="section dark h-chambers" id="chambers" data-chapter="Collections">
+    <div class="border-band"></div>
     <div class="wrap center">
       <span class="kicker">The collections</span>
       <h2 class="reveal">Step through a door.</h2>
-      <p class="reveal" style="opacity:.85">Each collection is its own chamber. Walk up to a door, or hover or tap it, and it opens.</p>
-      <Motifs kind="kolam" />
+      <p class="reveal">Each collection is its own chamber. Walk up to a door, or hover or tap it, and it opens.</p>
     </div>
     <div class="wrap">
       <div class="chambers">
@@ -67,7 +65,6 @@ const heroImg = '2025_11_pxl20230623095847001-1';
         ))}
       </div>
     </div>
-    <div style="margin-top:clamp(3rem,6vw,5rem)"><Skyline fill="var(--night-2)" glow={false} /></div>
   </section>
 
   <!-- 4 · Lamps: promise -->
@@ -93,22 +90,22 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   </section>
 
   <!-- 5 · Lantern fabric -->
-  <section class="section dark" style="padding-top:2rem" data-chapter="The cloth">
+  <section class="section dark h-cloth" data-chapter="The cloth">
     <div class="wrap center">
       <span class="kicker">Look closer</span>
       <h2 class="reveal">Hold the lantern to the cloth.</h2>
       <p class="reveal">Move your finger or cursor across each piece to light up the stitching and the dye.</p>
       <div class="lantern-grid">
-        <figure class="lantern" style="margin:0">
+        <figure class="lantern">
           <img src={img('2025_11_pxl20240524023402997', 'lg')} alt="Moon phases in appliqué on a cream shirt" loading="lazy" width="1280" height="1920" />
           <figcaption>Thingal · appliqué hand embroidery with fabric waste on handwoven khaddar</figcaption>
         </figure>
-        <figure class="lantern" style="margin:0">
+        <figure class="lantern">
           <img src={img('2026_02_pxl20240530115944853-1', 'lg')} alt="An indigo wave stitched across a white shirt" loading="lazy" width="1280" height="1920" />
           <figcaption>Aazhi · naturally dyed indigo on handwoven khaddar with hand embroidery</figcaption>
         </figure>
       </div>
-      <div class="btn-row" style="justify-content:center"><a class="btn" href="/collections/best-sellers/">See the best sellers</a></div>
+      <div class="btn-row"><a class="btn" href="/collections/best-sellers/">See the best sellers</a></div>
     </div>
   </section>
 
@@ -134,7 +131,7 @@ const heroImg = '2025_11_pxl20230623095847001-1';
     <div class="wrap">
       <span class="kicker">The people</span>
       <p class="tall-quote" data-words>Ashta is built on individual skill and collaboration.</p>
-      <p class="reveal" style="max-width:56ch">Behind Ashta are Samyuktha and Nandini, and with us are women tailors and artisans who specialise in what they do best.</p>
+      <p class="reveal">Behind Ashta are Samyuktha and Nandini, and with us are women tailors and artisans who specialise in what they do best.</p>
       <div class="people reveal">
         {['Samyuktha', 'Nandini', 'Priya akka', 'Lakshmi akka', 'Gotha akka', 'Sudarkodi', 'Saradha akka', 'Sasi akka', 'Amutha akka', 'Jency akka'].map((n) => <span>{n}</span>)}
       </div>
@@ -149,11 +146,11 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   <!-- 8 · Instagram + connect -->
   <section class="section plaster center" data-chapter="Visit">
     <div class="wrap">
-      <Motifs kind="lotus" class="lotus" />
-      <span class="kicker" style="display:block">Say hello</span>
+      <span class="mark" aria-hidden="true"></span>
+      <span class="kicker">Say hello</span>
       <h2>Come visit the terrace studio.</h2>
       <p>We don’t have a store yet. Ashta is a home-based terrace studio. Visits are by appointment only, so please drop us a message to schedule yours.</p>
-      <div class="btn-row" style="justify-content:center">
+      <div class="btn-row">
         <a class="btn ink" href="/contact/">Write to us</a>
         <a class="btn" href={site.instagram} target="_blank" rel="noopener">Follow {site.instagramHandle}</a>
       </div>

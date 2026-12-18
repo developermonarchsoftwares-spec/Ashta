@@ -100,12 +100,12 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 
 /* ---------- Sections ---------- */
-.section { position: relative; padding: clamp(4rem, 9vw, 8rem) 0; }
+.section { position: relative; padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
 .dark { background: var(--night); color: var(--on-night); }
 .dark-2 { background: var(--night-2); color: var(--on-night); }
 .plaster { background: var(--plaster); }
 .paper { background: var(--paper); }
-.tight { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 .btn { display: inline-flex; align-items: center; gap: .6rem; font: 700 .85rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.6rem; border-radius: 99px; border: 1.5px solid currentColor; background: none; color: inherit; cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease); }
 .btn:hover { transform: translateY(-2px); }

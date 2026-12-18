@@ -6,11 +6,11 @@ import { site } from '../config';
 <Base title="Contact" description="Contact Ashta, a home-based terrace studio in Coimbatore. Visits by appointment only.">
   <PageHero kicker="Say hello" title="Contact"><p>We don’t have a store yet. Ashta is a home-based terrace studio. To make every visit meaningful for you and for us, please schedule your visit in advance.</p></PageHero>
   <section class="section tight">
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <h2 style="font-size:2.2rem">Find us</h2>
-        <p>{site.origin}<br />By appointment only</p>
-        <p>
+    <div class="wrap form-split">
+      <div class="form-aside">
+        <h2>Find us</h2>
+        <p class="addr">{site.origin}<br />By appointment only</p>
+        <p class="contact-links">
           <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a><br />
           {site.whatsapp && <><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a><br /></>}
           {site.email && <><a href={`mailto:${site.email}`}>{site.email}</a><br /></>}
@@ -18,7 +18,7 @@ import { site } from '../config';
           {site.mapsUrl && <a href={site.mapsUrl} target="_blank" rel="noopener">Open in Maps</a>}
         </p>
         {(!site.whatsapp || !site.email || !site.phone) && <span class="pending">Pending from Ashta: WhatsApp number, official email, phone and approval to show a map link.</span>}
-        <p style="margin-top:1.5rem" class="note">Delivery, exchange and return information: pending from Ashta.</p>
+        <p class="note">Delivery, exchange and return information: pending from Ashta.</p>
       </div>
       <form class="enquiry" data-whatsapp={site.whatsapp} data-endpoint={site.formEndpoint} data-intro="Hello Ashta, I'd like to get in touch.">
         <div class="row2">

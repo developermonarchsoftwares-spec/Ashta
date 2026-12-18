@@ -6,18 +6,18 @@ import { site } from '../config';
 <Base title="Customise" header="dark" description="Co-create a custom piece with Ashta: choose fabric, style and fit, and tell us what you have in mind.">
   <PageHero kicker="Co-create with us" title="Made for you"><p>Choose your fabric, style and preferences. We will review your request and come back with what is possible, the price and the timeline.</p></PageHero>
   <section class="section tight">
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <h2 style="font-size:2.2rem">How it works</h2>
-        <ol style="padding-left:1.2rem;display:grid;gap:.5rem">
+    <div class="wrap form-split">
+      <div class="form-aside">
+        <h2>How it works</h2>
+        <ol class="steps-list">
           <li>Tell us what you would like and share your measurements.</li>
           <li>We review your request together.</li>
           <li>We confirm feasibility, price and estimated completion time.</li>
           <li>You confirm, and our women tailors get to work.</li>
         </ol>
-        <h3 style="margin-top:2rem">What you can shape</h3>
+        <h3>What you can shape</h3>
         <p class="note">As offered on the current store; availability depends on the piece.</p>
-        <ul style="padding-left:1.2rem;display:grid;gap:.3rem">
+        <ul class="shape-list">
           <li>Sizes XS to 2XL, or your own measurements</li>
           <li>Sleeves: full or half (full sleeves are +₹100 on the current store)</li>
           <li>Collar: classic, mandarin or camp</li>
@@ -40,7 +40,7 @@ import { site } from '../config';
         </div>
         <div class="field"><label for="design">Design requirements</label><textarea id="design" name="design"></textarea></div>
         <div class="field"><label for="measurements">Measurements (if you have them)</label><input id="measurements" name="measurements" /></div>
-        <div class="field"><label for="notes">Anything else</label><textarea id="notes" name="notes" style="min-height:80px"></textarea></div>
+        <div class="field"><label for="notes">Anything else</label><textarea id="notes" name="notes" rows="3"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <button class="btn ink" type="submit">Send enquiry</button>
         <p class="form-msg" role="status"></p>

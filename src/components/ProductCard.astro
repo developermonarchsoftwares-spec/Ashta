@@ -1,5 +1,4 @@
 ---
-import Motifs from './Motifs.astro';
 import { img, inr, type Product } from '../lib';
 /** Product tile. Shows the second photograph on hover when there is one. `data` adds the filter/sort hooks used by world.js. */
 interface Props { p: Product; i?: number; data?: boolean; alt?: boolean }
@@ -8,7 +7,7 @@ const hooks = data ? { 'data-card': '', 'data-i': i, 'data-fabric': p.fabric ?? 
 ---
 <a class="card" href={`/products/${p.slug}/`} {...hooks}>
   <div class={`ph${p.images.length ? '' : ' none'}`}>
-    {p.images.length ? <img src={img(p.images[0])} alt={p.name} loading="lazy" width="640" height="800" /> : <Motifs kind="lamp" />}
+    {p.images.length ? <img src={img(p.images[0])} alt={p.name} loading="lazy" width="640" height="800" /> : <span class="mark" aria-hidden="true"></span>}
     {alt && p.images[1] && <img class="alt" src={img(p.images[1])} alt="" loading="lazy" width="640" height="800" />}
   </div>
   <h3>{p.name}</h3>

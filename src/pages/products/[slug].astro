@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Motifs from '../../components/Motifs.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { allProducts, collectionOf, img, inCollection, inr, paragraphs, groupLabel } from '../../lib';
 import { site, tamilNames } from '../../config';
@@ -33,7 +32,7 @@ const ld = {
       <div class="pdp">
         <div class="gallery">
           <div class="main">
-            {p.images.length ? <img data-main src={img(p.images[0], 'lg')} alt={p.name} width="1280" height="1600" fetchpriority="high" /> : <div style="display:grid;place-items:center;height:100%;color:var(--gold)"><Motifs kind="lamp" class="" /></div>}
+            {p.images.length ? <img data-main src={img(p.images[0], 'lg')} alt={p.name} width="1280" height="1600" fetchpriority="high" /> : <div style="display:grid;place-items:center;height:100%;color:var(--gold)"><span class="mark" aria-hidden="true"></span></div>}
           </div>
           {p.images.length > 1 && (
             <div class="thumbs">
