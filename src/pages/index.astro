@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import BlockPrint from '../components/BlockPrint.astro';
+import HeroVideo from '../components/HeroVideo.astro';
 import CollectionIndex from '../components/CollectionIndex.astro';
 import '../styles/home.css';
 import { worlds, worldPhoto } from '../worlds';
@@ -39,7 +40,7 @@ const steps = [
       </div>
     </div>
     <figure class="h-photo">
-      <img src={img('2025_11_andini', 'lg')} alt="A smiling woman in a block-printed Andini dress against the studio's brick wall" width="1280" height="1920" fetchpriority="high" />
+      <HeroVideo image="2025_11_andini" alt="A smiling woman in a block-printed Andini dress against the studio's brick wall" />
       {andini && (
         <a class="ticket-tag" href={`/collections/${andini.slug}/`}>
           <b>Andini</b>

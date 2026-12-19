@@ -1,0 +1,23 @@
+---
+/** A hero photograph that comes alive: the still loads first (and stays for reduced motion,
+ *  Save-Data and no-JS visitors), then a muted looping clip made from it fades in over the top. */
+import { img } from '../lib';
+import { heroClip } from '../heroVideos';
+interface Props { image: string; alt: string; width?: number; height?: number; priority?: boolean }
+const { image, alt, width = 1280, height = 1920, priority = true } = Astro.props;
+const clip = heroClip(image);
+---
+<img class="hv-still" src={img(image, 'lg')} alt={alt} width={width} height={height} fetchpriority={priority ? 'high' : undefined} loading={priority ? undefined : 'lazy'} />
+{clip && (
+  <>
+    <video class="hv-clip" data-hero-video data-src={clip} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button type="button" class="hv-toggle" data-hero-toggle hidden aria-pressed="false">
+      <span class="sr-only" data-label>Pause the moving photo</span>
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12.2 8z" fill="currentColor"/></svg>
+    </button>
+  </>
+)}
+<script>
+  import '../scripts/hero-video.js';
+</script>

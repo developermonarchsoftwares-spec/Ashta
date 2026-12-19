@@ -1,16 +1,20 @@
 ---
 import BlockPrint from './BlockPrint.astro';
+import HeroVideo from './HeroVideo.astro';
 /** Inner-page opening: an indigo field printed with the Ashta block. `moon` and `fill` are kept for older callers and ignored. */
-interface Props { kicker?: string; title: string; ta?: string; moon?: boolean; fill?: string; chapter?: string }
-const { kicker, title, ta, chapter } = Astro.props;
+interface Props { kicker?: string; title: string; ta?: string; moon?: boolean; fill?: string; chapter?: string; image?: string; imageAlt?: string; imageHeight?: number }
+const { kicker, title, ta, chapter, image, imageAlt = '', imageHeight = 1920 } = Astro.props;
 ---
-<section class="page-hero" data-chapter={chapter}>
+<section class={`page-hero${image ? ' has-media' : ''}`} data-chapter={chapter}>
   <BlockPrint fade="left" />
   <div class="wrap">
-    {kicker && <span class="kicker">{kicker}</span>}
-    {ta && <p class="ta page-hero-ta" lang="ta">{ta}</p>}
-    <h1>{title}</h1>
-    <slot />
+    <div class="page-hero-copy">
+      {kicker && <span class="kicker">{kicker}</span>}
+      {ta && <p class="ta page-hero-ta" lang="ta">{ta}</p>}
+      <h1>{title}</h1>
+      <slot />
+    </div>
+    {image && <figure class="page-hero-media"><HeroVideo image={image} alt={imageAlt} height={imageHeight} /></figure>}
   </div>
 </section>
 <script>

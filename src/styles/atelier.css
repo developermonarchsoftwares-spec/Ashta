@@ -436,3 +436,29 @@ form.enquiry .note { margin: 0; }
 .card .ph:not(:has(img)), .gallery .main:not(:has(img)) { display: grid; place-items: center; }
 .card .ph .mark, .gallery .main .mark { margin: 0; width: 56px; height: 56px; opacity: .55; }
 .btn-row { align-items: center; gap: .9rem 1.6rem; }
+
+/* ---------- Moving hero photographs ----------
+   The still is always there; the clip fades in over it once it is actually playing. */
+.h-photo, .c-hero figure, .house-photo, .page-hero-media { position: relative; overflow: hidden; }
+.hv-still, .hv-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.house-photo .hv-still, .page-hero-media .hv-still { position: relative; }
+.hv-clip { opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.hv-on .hv-clip { opacity: 1; }
+.hv-toggle { position: absolute; right: .9rem; bottom: .9rem; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid color-mix(in srgb, #ece7dc 45%, transparent); border-radius: 2px; background: color-mix(in srgb, #17224a 72%, transparent); color: #ece7dc; cursor: pointer; opacity: 0; transition: opacity .4s, background-color .25s; }
+.hv-toggle[hidden] { display: none; }
+.hv-on .hv-toggle, .hv-toggle:focus-visible, .hv-toggle[aria-pressed='true'] { opacity: 1; }
+.hv-toggle:hover { background: #17224a; }
+.hv-toggle svg { grid-area: 1 / 1; width: 16px; height: 16px; }
+.hv-toggle .i-play, .hv-toggle[aria-pressed='true'] .i-pause { display: none; }
+.hv-toggle[aria-pressed='true'] .i-play { display: block; }
+.h-photo .hv-clip { object-position: 50% 30%; }
+@media (prefers-reduced-motion: reduce) { .hv-clip, .hv-toggle { display: none; } }
+
+/* Inner-page openings that carry a photograph */
+.page-hero.has-media .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.page-hero-media { margin: 0; aspect-ratio: 4 / 5; border-radius: 2px; background: var(--deep-2); max-height: 72svh; }
+.page-hero-media .hv-still { width: 100%; height: 100%; }
+@media (max-width: 860px) {
+  .page-hero.has-media .wrap { grid-template-columns: 1fr; }
+  .page-hero-media { max-width: 26rem; aspect-ratio: 4 / 4.4; }
+}

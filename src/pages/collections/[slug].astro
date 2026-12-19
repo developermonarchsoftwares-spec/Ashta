@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import BlockPrint from '../../components/BlockPrint.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import HeroVideo from '../../components/HeroVideo.astro';
 import { collections, groupLabel, img, inCollection, inr } from '../../lib';
 import { tamilNames } from '../../config';
 
@@ -31,7 +32,7 @@ const made = items.filter((p) => p.madeToOrder).length;
         {made > 0 && <div><dt>Making</dt><dd>{made === items.length ? 'Made to order' : `${made} made to order`}</dd></div>}
       </dl>
     </div>
-    {c.hero && <figure><img src={img(c.hero, 'lg')} alt="" width="1280" height="1920" fetchpriority="high" /></figure>}
+    {c.hero && <figure><HeroVideo image={c.hero} alt="" /></figure>}
   </section>
   <section class="shop">
     <div class="toolbar">
