@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { img } from '../lib';
 ---
 <Base title="Our process" description="From choosing your fabric and style to stitching by Ashta's women tailors and delivery to your door.">
-  <PageHero kicker="Behind the scenes" title="Our process" chapter="Start"><p>Made for you, slowly, by a team of women tailors and artisans.</p></PageHero>
+  <PageHero kicker="Behind the scenes" title="Our process" chapter="Start" image="2025_11_premi" imageAlt="A woman in a blue Ashta jacket and handwoven skirt on a country road"><p>Made for you, slowly, by a team of women tailors and artisans.</p></PageHero>
   <section class="section" data-chapter="Steps">
     <div class="wrap split pin-art">
       <div>
@@ -21,9 +21,9 @@ import { img } from '../lib';
   <section class="section dark" data-chapter="Fabrics">
     <div class="wrap center">
       <span class="kicker">Fabrics we work with</span>
-      <h2>Ajrakh · Handloom khaddar · Ikat · Indigo · Kalamkari</h2>
+      <ul class="fabric-list" aria-label="Fabrics"><li>Ajrakh</li><li>Handloom khaddar</li><li>Ikat</li><li>Indigo</li><li>Kalamkari</li></ul>
       <p>As listed across the current collections. Each has its own page of pieces to explore.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn solid" href="/collections/">Browse by collection</a></div>
+      <div class="btn-row"><a class="btn solid" href="/collections/">Browse by collection</a></div>
     </div>
   </section>
 </Base>

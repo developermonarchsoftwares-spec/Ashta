@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Motifs from '../components/Motifs.astro';
 import { img } from '../lib';
 ---
 <Base title="Our story" description="Ashta began as a passion project in September 2019 in Coimbatore. Meet Samyuktha, Nandini and the women tailors and artisans behind it.">
-  <PageHero kicker="Peranbum Nandriyum" title="Our story" chapter="Start">
+  <PageHero kicker="Peranbum Nandriyum" title="Our story" chapter="Start" image="2025_11_dev-kurtas" imageAlt="A young man in a blue striped Ashta shirt, smiling against brick">
     <p>Ashta’s story isn’t just about clothing. It’s about creating a world where stories and style harmonise with slowness and sustainability.</p>
   </PageHero>
 
@@ -30,7 +29,7 @@ import { img } from '../lib';
       <div class="people reveal">
         {['Samyuktha Rajaram', 'Nandini Rajaram', 'Priya akka', 'Lakshmi akka', 'Gotha akka', 'Sudarkodi', 'Saradha akka', 'Sasi akka', 'Amutha akka', 'Jency akka'].map((n) => <span>{n}</span>)}
       </div>
-      <span class="pending" style="color:var(--accent);border-color:var(--accent)">Founder interview, early challenges and personal milestones: pending approved quotes and photographs from Ashta.</span>
+      <span class="pending">Founder interview, early challenges and personal milestones: pending approved quotes and photographs from Ashta.</span>
     </div>
   </section>
 
@@ -48,12 +47,12 @@ import { img } from '../lib';
 
   <section class="section plaster" data-chapter="Vision">
     <div class="wrap center">
-      <Motifs kind="lotus" class="lotus" />
+      <span class="mark" aria-hidden="true"></span>
       <h2>Our vision: Planet. People. Profit.</h2>
       <p>We believe in building responsible and sustainable practices while growing as a business. Join us as we rewrite the narrative of the fashion industry by putting people and the planet first.</p>
       <p class="lead" data-words>We hope every piece you receive from us feels like a warm hug and reminds you of home.</p>
-      <p><em>Peranbum Nandriyum, Samyuktha Rajaram, Nandini Rajaram, and Team Ashta</em></p>
-      <div class="btn-row" style="justify-content:center"><a class="btn ink" href="/collections/">Explore the collections</a></div>
+      <p class="sign"><em>Peranbum Nandriyum,</em> Samyuktha Rajaram, Nandini Rajaram, and Team Ashta</p>
+      <div class="btn-row"><a class="btn ink" href="/collections/">Explore the collections</a></div>
     </div>
   </section>
 </Base>

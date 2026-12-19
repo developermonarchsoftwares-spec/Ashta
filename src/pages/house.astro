@@ -1,51 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import Skyline from '../components/Skyline.astro';
+import BlockPrint from '../components/BlockPrint.astro';
+import HeroVideo from '../components/HeroVideo.astro';
 import Motifs from '../components/Motifs.astro';
-import DayLayers from '../components/DayLayers.astro';
 import { site, tamilNames } from '../config';
 import { collections, groupLabel, img, inCollection } from '../lib';
 
-// Decorative sky dots keep to bands that sit clear of the headline and copy: a strip above the text,
-// plus (desktop only) the open sky to the right of the text column.
-const stars = Array.from({ length: 46 }, (_, i) => {
-  const top = i % 3 === 0;
-  return { x: top ? (i * 37 + 11) % 100 : 58 + ((i * 37 + 11) % 40), y: top ? 11 + ((i * 53 + 7) % 9) : 11 + ((i * 53 + 7) % 50), side: !top, d: ((i * 13) % 40) / 10 };
-});
-const flies = Array.from({ length: 14 }, (_, i) => ({ x: `${60 + ((i * 29 + 6) % 36)}%`, y: `${50 + ((i * 17) % 42)}%`, t: `${11 + (i % 5) * 2}s`, dl: `${(i % 7) * 1.7}s` }));
 const heroImg = '2025_11_pxl20230623095847001-1';
 
 ---
 <Base title="The house of Ashta" header="dark">
-  <!-- 1 · Hero: dusk at the temple -->
-  <section class="hero" aria-labelledby="hero-title" data-chapter="Dusk">
-    <div class="sky" aria-hidden="true"></div>
-    <DayLayers hero />
-    <div class="stars" aria-hidden="true">{stars.map((s) => <i class={s.side ? 'side' : undefined} style={`left:${s.x}%;top:${s.y}%;animation-delay:${s.d}s`}></i>)}</div>
-    <Motifs kind="moon" class="moon" />
-    <div class="fireflies" aria-hidden="true">{flies.map((f) => <span style={`--x:${f.x};--y:${f.y};--t:${f.t};--dl:${f.dl}`}></span>)}</div>
-
-    <div class="hero-grid">
-      <div>
-        <span class="kicker">Coimbatore · a passion project since 2019</span>
-        <h1 id="hero-title"><span class="ta">{site.nameTamil}</span>Ashta</h1>
+  <!-- 1 · Opening -->
+  <section class="house-hero" aria-labelledby="hero-title" data-chapter="Opening">
+    <BlockPrint fade="left" />
+    <div class="wrap house-grid">
+      <div class="house-copy">
+        <span class="kicker">Coimbatore, a passion project since 2019</span>
+        <h1 id="hero-title"><span class="ta" lang="ta">{site.nameTamil}</span>Ashta</h1>
         <p class="sub">{site.tagline}.</p>
-        <p style="margin-top:1.2rem;opacity:.85">{site.strap} Welcome to the journey of a passion project slowly becoming a brand.</p>
+        <p>{site.strap} Welcome to the journey of a passion project slowly becoming a brand.</p>
         <div class="btn-row">
           <a class="btn solid" href="#chambers">Enter the collections</a>
-          <a class="btn" href="/customise/">Make something for you</a>
+          <a class="text-link" href="/customise/">Make something for you</a>
         </div>
       </div>
-      <div class="hero-art">
-        <div class="arch"><img src={img(heroImg, 'lg')} alt="A cream shirt with the phases of the moon appliquéd down the front, hung against terracotta brick" width="1280" height="1920" fetchpriority="high" /></div>
-      </div>
+      <figure class="house-photo">
+        <HeroVideo image={heroImg} alt="A cream shirt with the phases of the moon appliquéd down the front, hung against terracotta brick" width={1280} height={1707} />
+      </figure>
     </div>
-    <div class="skyline-wrap"><Skyline fill="var(--cream)" tall /></div>
-    <span class="scroll-cue" aria-hidden="true">Scroll to wander in</span>
   </section>
 
   <!-- 2 · Intro -->
-  <section class="section" style="padding-top:2rem" data-chapter="Origin">
+  <section class="section h-origin" data-chapter="Origin">
     <div class="wrap split">
       <div class="reveal">
         <span class="kicker">Slow, homegrown, made for you</span>
@@ -59,13 +45,12 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   </section>
 
   <!-- 3 · Chambers -->
-  <section class="section dark" id="chambers" style="padding-top:0" data-chapter="Collections">
-    <div class="border-band" style="margin-bottom:clamp(3rem,6vw,5rem)"></div>
+  <section class="section dark h-chambers" id="chambers" data-chapter="Collections">
+    <div class="border-band"></div>
     <div class="wrap center">
       <span class="kicker">The collections</span>
       <h2 class="reveal">Step through a door.</h2>
-      <p class="reveal" style="opacity:.85">Each collection is its own chamber. Walk up to a door, or hover or tap it, and it opens.</p>
-      <Motifs kind="kolam" />
+      <p class="reveal">Each collection is its own chamber. Walk up to a door, or hover or tap it, and it opens.</p>
     </div>
     <div class="wrap">
       <div class="chambers">
@@ -81,7 +66,6 @@ const heroImg = '2025_11_pxl20230623095847001-1';
         ))}
       </div>
     </div>
-    <div style="margin-top:clamp(3rem,6vw,5rem)"><Skyline fill="var(--night-2)" glow={false} /></div>
   </section>
 
   <!-- 4 · Lamps: promise -->
@@ -107,22 +91,22 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   </section>
 
   <!-- 5 · Lantern fabric -->
-  <section class="section dark" style="padding-top:2rem" data-chapter="The cloth">
+  <section class="section dark h-cloth" data-chapter="The cloth">
     <div class="wrap center">
       <span class="kicker">Look closer</span>
       <h2 class="reveal">Hold the lantern to the cloth.</h2>
       <p class="reveal">Move your finger or cursor across each piece to light up the stitching and the dye.</p>
       <div class="lantern-grid">
-        <figure class="lantern" style="margin:0">
+        <figure class="lantern">
           <img src={img('2025_11_pxl20240524023402997', 'lg')} alt="Moon phases in appliqué on a cream shirt" loading="lazy" width="1280" height="1920" />
           <figcaption>Thingal · appliqué hand embroidery with fabric waste on handwoven khaddar</figcaption>
         </figure>
-        <figure class="lantern" style="margin:0">
+        <figure class="lantern">
           <img src={img('2026_02_pxl20240530115944853-1', 'lg')} alt="An indigo wave stitched across a white shirt" loading="lazy" width="1280" height="1920" />
           <figcaption>Aazhi · naturally dyed indigo on handwoven khaddar with hand embroidery</figcaption>
         </figure>
       </div>
-      <div class="btn-row" style="justify-content:center"><a class="btn" href="/collections/best-sellers/">See the best sellers</a></div>
+      <div class="btn-row"><a class="btn" href="/collections/best-sellers/">See the best sellers</a></div>
     </div>
   </section>
 
@@ -148,7 +132,7 @@ const heroImg = '2025_11_pxl20230623095847001-1';
     <div class="wrap">
       <span class="kicker">The people</span>
       <p class="tall-quote" data-words>Ashta is built on individual skill and collaboration.</p>
-      <p class="reveal" style="max-width:56ch">Behind Ashta are Samyuktha and Nandini, and with us are women tailors and artisans who specialise in what they do best.</p>
+      <p class="reveal">Behind Ashta are Samyuktha and Nandini, and with us are women tailors and artisans who specialise in what they do best.</p>
       <div class="people reveal">
         {['Samyuktha', 'Nandini', 'Priya akka', 'Lakshmi akka', 'Gotha akka', 'Sudarkodi', 'Saradha akka', 'Sasi akka', 'Amutha akka', 'Jency akka'].map((n) => <span>{n}</span>)}
       </div>
@@ -163,14 +147,18 @@ const heroImg = '2025_11_pxl20230623095847001-1';
   <!-- 8 · Instagram + connect -->
   <section class="section plaster center" data-chapter="Visit">
     <div class="wrap">
-      <Motifs kind="lotus" class="lotus" />
-      <span class="kicker" style="display:block">Say hello</span>
+      <span class="mark" aria-hidden="true"></span>
+      <span class="kicker">Say hello</span>
       <h2>Come visit the terrace studio.</h2>
       <p>We don’t have a store yet. Ashta is a home-based terrace studio. Visits are by appointment only, so please drop us a message to schedule yours.</p>
-      <div class="btn-row" style="justify-content:center">
+      <div class="btn-row">
         <a class="btn ink" href="/contact/">Write to us</a>
         <a class="btn" href={site.instagram} target="_blank" rel="noopener">Follow {site.instagramHandle}</a>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/blockprint.js';
+</script>

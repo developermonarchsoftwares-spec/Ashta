@@ -2,6 +2,18 @@
 // without JS the content is fully visible, and with prefers-reduced-motion the effects are off.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Header: turns solid once the page scrolls past the top, so it stays readable over any section
+const header = document.querySelector('.site-header');
+if (header) {
+  let on = null;
+  const check = () => {
+    const now = window.scrollY > 24;
+    if (now !== on) { on = now; header.classList.toggle('scrolled', now); }
+  };
+  check();
+  window.addEventListener('scroll', check, { passive: true });
+}
+
 // Mobile menu
 const btn = document.querySelector('.menu-btn');
 const nav = document.getElementById('nav');

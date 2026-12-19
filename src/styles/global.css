@@ -11,25 +11,27 @@
 
 :root {
   /* Palette derived from Ashta's Instagram grid and existing site: logo yellow, natural indigo, terracotta brick, aged cotton. */
-  --night: #11173a;
-  --night-2: #1a2252;
-  --indigo: #27408b;
-  --indigo-soft: #5a74b8;
-  --cream: #f3e9d1;
-  --plaster: #e7d8b6;
-  --paper: #fbf5e6;
-  --brick: #b0472a;
-  --brick-deep: #7e2f1a;
-  --lamp: #ffd60a;
-  --gold: #d6a23c;
-  --ink: #1d1611;
-  --muted: #6b5d4c;
+  /* Atelier palette (2026-12 redesign): natural indigo leads, unbleached cotton is the ground,
+     arakku (lac red, the madder of Ajrakh) and manjal (turmeric, the logo yellow) are used sparingly. */
+  --night: #17224a;           /* indigo vat */
+  --night-2: #1e2b5a;
+  --indigo: #2c3f7e;
+  --indigo-soft: #6d80b8;
+  --cream: #ece7dc;           /* kora: unbleached cotton */
+  --plaster: #e0d8c6;
+  --paper: #f3f0e8;
+  --brick: #8a2b1f;           /* arakku */
+  --brick-deep: #6b2016;
+  --lamp: #e9b92a;            /* manjal */
+  --gold: #c9a04a;
+  --ink: #221d19;             /* kasis: iron black */
+  --muted: #645b51;
 
   /* Theme tokens. Night is the default (and the no-JS look); Day overrides them below.
      --night / --night-2 are the "deep surface" colours: navy at night, warm sand by day. */
   --bg: var(--cream);
-  --deep: #11173a;            /* fixed navy for things that sit on photos, in either theme */
-  --deep-2: #1a2252;
+  --deep: #17224a;            /* fixed indigo for things that sit on photos, in either theme */
+  --deep-2: #1e2b5a;
   --on-night: var(--cream);   /* text on the deep surfaces */
   --accent: var(--lamp);      /* accent text on the deep surfaces (kickers, hover, figures) */
   --gold-ui: var(--gold);     /* gold line-art that must be visible on the deep surfaces */
@@ -37,7 +39,7 @@
   --win-fill: var(--lamp);
   color-scheme: dark;
 
-  --f-display: 'Cormorant Garamond', 'Tiro Tamil', Georgia, serif;
+  --f-display: 'Bodoni Moda', 'Tiro Tamil', Georgia, serif;
   --f-tamil: 'Tiro Tamil', 'Noto Sans Tamil', serif;
   --f-body: 'DM Sans', 'Noto Sans Tamil', system-ui, sans-serif;
 
@@ -61,7 +63,7 @@ body::before {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 /* Two-tone ring: yellow inside, navy outside, so it reads on both cream and navy surfaces */
-:focus-visible { outline: 2px solid #11173a; outline-offset: 2px; box-shadow: 0 0 0 4px var(--lamp); }
+:focus-visible { outline: 2px solid #17224a; outline-offset: 2px; box-shadow: 0 0 0 4px var(--lamp); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; background: var(--lamp); color: var(--ink); padding: .6rem 1rem; z-index: 200; }
 .skip:focus { top: 1rem; }
@@ -98,12 +100,12 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 
 /* ---------- Sections ---------- */
-.section { position: relative; padding: clamp(4rem, 9vw, 8rem) 0; }
+.section { position: relative; padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
 .dark { background: var(--night); color: var(--on-night); }
 .dark-2 { background: var(--night-2); color: var(--on-night); }
 .plaster { background: var(--plaster); }
 .paper { background: var(--paper); }
-.tight { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 .btn { display: inline-flex; align-items: center; gap: .6rem; font: 700 .85rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.6rem; border-radius: 99px; border: 1.5px solid currentColor; background: none; color: inherit; cursor: pointer; transition: background .3s, color .3s, transform .3s var(--ease); }
 .btn:hover { transform: translateY(-2px); }
@@ -315,12 +317,12 @@ form.enquiry { display: grid; gap: 1.1rem; max-width: 640px; }
    ===================================================================== */
 :root[data-theme='day'] {
   color-scheme: light;
-  --night: #efdcb4;           /* warm sand replaces navy sections */
-  --night-2: #f6e8cb;
-  --on-night: #141b45;        /* deep indigo text */
-  --accent: #7e2f1a;          /* brick on sand: kickers, figures, hover */
+  --night: #e3dccb;           /* kora replaces indigo sections */
+  --night-2: #ece7dc;
+  --on-night: #17224a;        /* indigo text */
+  --accent: #8a2b1f;          /* arakku on kora: figures, hover */
   --gold-ui: #7a5410;
-  --flame: #b0472a;
+  --flame: #8a2b1f;
   --win-fill: #5b3d20;
 }
 :root[data-theme='night'] { color-scheme: dark; }

@@ -14,7 +14,7 @@ export const THEME = {
   refreshMs: 60_000,
   fadeMs: 600,
   /** Browser UI colour (meta theme-color) per theme. */
-  metaColor: { day: '#cfe3f1', night: '#11173a' },
+  metaColor: { day: '#e3dccb', night: '#17224a' },
 } as const;
 
 export type ThemeConfig = typeof THEME;

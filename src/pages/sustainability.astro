@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Motifs from '../components/Motifs.astro';
 import { img } from '../lib';
 ---
 <Base title="Slow & sustainable" description="How Ashta works: only cotton, handblock prints and handwoven fabric, and fabric waste upcycled into one-of-a-kind pieces. Honest about what is still a work in progress.">
-  <PageHero kicker="Our approach" title="Slow & sustainable" chapter="Start">
+  <PageHero kicker="Our approach" title="Slow & sustainable" chapter="Start" image="_uploads_2026_03_mwp04634" imageHeight={1280} imageAlt="A folded white cotton veshti with a gold zari border">
     <p>We are not 100% sustainable, and we don’t pretend to be. What we believe in is doing our best, consciously and consistently, to reduce our impact on the planet.</p>
   </PageHero>
 
@@ -36,11 +35,11 @@ import { img } from '../lib';
 
   <section class="section paper" data-chapter="Upcycle">
     <div class="wrap center">
-      <Motifs kind="lotus" class="lotus" />
-      <span class="kicker" style="display:block">Your sarees, again</span>
+      <span class="mark" aria-hidden="true"></span>
+      <span class="kicker">Your sarees, again</span>
       <h2>Saree to anything you want.</h2>
       <p>Do you love your sarees enough to never let them go? We’ll help you wear them again, in a different way, Ashta style. Ask us about the Upcycle Project.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn ink" href="/customise/">Ask about upcycling</a></div>
+      <div class="btn-row"><a class="btn ink" href="/customise/">Ask about upcycling</a></div>
       <span class="pending">Pending from Ashta: before-and-after photographs, workshop details, and any certifications or impact figures. None are claimed until supplied.</span>
     </div>
   </section>

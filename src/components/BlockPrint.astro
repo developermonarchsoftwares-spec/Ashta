@@ -1,0 +1,10 @@
+---
+/**
+ * The "ashta" block: an eight-pointed star, carved as one printing block and repeated like a
+ * hand-block print. Static repeat without JS; on load, home/collection pages "stamp" it in once
+ * (src/scripts/blockprint.js). Purely decorative.
+ */
+interface Props { class?: string; fade?: 'left' | 'right' | 'none' }
+const { class: cls = '', fade = 'none' } = Astro.props;
+---
+<div class={`print-wrap fade-${fade} ${cls}`} aria-hidden="true"><div class="print" data-print></div></div>
