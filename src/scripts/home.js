@@ -1,187 +1,168 @@
-/* The washing line (canvas cloth you can brush, pull and open), the cloth shelf and the thread. */
+/* Homepage: cloth banners on a rod, bolts that unroll, and a thread that stitches itself. No libraries. */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const EASE = 'cubic-bezier(.22,.8,.28,1)';
 
-/* ---------- the line ---------- */
+/* ---------- the banners ---------- */
 const line = document.querySelector('[data-line]');
 const field = line.querySelector('[data-field]');
-const canvas = line.querySelector('[data-cloth]');
-const ctx = canvas.getContext('2d');
-const ROWS = 24;
-const cloths = $$('.hang a', line).map((a, i) => {
-  const img = new Image();
-  img.src = a.dataset.photo;
-  img.onload = () => wake();
-  return { a, i, img, slug: a.dataset.realm, color: a.dataset.color, off: new Float32Array(ROWS + 1), vel: new Float32Array(ROWS + 1), box: null, pull: 0, open: 0 };
-});
-let W = 0, H = 0, current = null, visible = true, raf = 0, last = null;
+const view = line.querySelector('[data-view]');
+const viewImg = view.querySelector('img');
 
-function measure() {
-  const f = field.getBoundingClientRect();
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  W = f.width; H = f.height;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cloths.forEach((c) => {
-    const li = c.a.parentElement;
-    c.box = { x: li.offsetLeft, w: li.offsetWidth, h: li.offsetHeight };
-  });
-  wake();
+// each banner is a damped pendulum: `a` swings from the rod, `s` stretches downwards
+const banners = $$('.hang a', line).map((el, i) => ({
+  el, i, li: el.parentElement, cloth: el.querySelector('.cloth'), tag: el.querySelector('.hem-tag'),
+  slug: el.dataset.realm, photo: el.dataset.photo, a: 0, va: 0, s: 0, vs: 0, hold: null, h: 0, pulled: false,
+}));
+let current = null, raf = 0;
+
+function paint(b) {
+  b.cloth.style.transform = `rotate(${(b.a * 0.35).toFixed(3)}deg) skewX(${(-b.a).toFixed(3)}deg) scaleY(${(1 + b.s).toFixed(4)})`;
+  // the label rides the hem: it follows both the swing and the stretch
+  const x = Math.sin((b.a * 1.35 * Math.PI) / 180) * b.h;
+  b.tag.style.transform = `translate(${x.toFixed(2)}px, ${(b.s * b.h).toFixed(2)}px) rotate(${(b.a * 0.8).toFixed(3)}deg)`;
 }
 
-const lerp = (a, b, t) => a + (b - a) * t;
-
-function step(c, t) {
-  const { off, vel } = c;
-  for (let r = 1; r <= ROWS; r++) {
-    const below = r < ROWS ? off[r + 1] : off[r];
-    vel[r] += (off[r - 1] + below - 2 * off[r]) * 0.18 - off[r] * 0.012 + Math.sin(t / 900 + c.i * 1.7 + r * 0.16) * 0.012 * (r / ROWS);
-    vel[r] *= 0.94;
-  }
-  for (let r = 1; r <= ROWS; r++) off[r] += vel[r];
-}
-
-function draw(c, alpha) {
-  const o = c.open;
-  const x = lerp(c.box.x, 0, o), w = lerp(c.box.w, W, o), h = lerp(c.box.h + c.pull, H, o);
-  const ok = c.img.complete && c.img.naturalWidth;
-  const scale = ok ? Math.max(w / c.img.naturalWidth, h / c.img.naturalHeight) : 1;
-  const sx = ok ? (c.img.naturalWidth - w / scale) / 2 : 0, sy = ok ? (c.img.naturalHeight - h / scale) / 2 : 0;
-  const rh = h / ROWS;
-  ctx.globalAlpha = alpha;
-  for (let r = 0; r < ROWS; r++) {
-    const dx = ((c.off[r] + c.off[r + 1]) / 2) * (1 - o);
-    const y = r * rh;
-    if (ok) ctx.drawImage(c.img, sx, sy + y / scale, w / scale, rh / scale, x + dx, y, w, rh + 1);
-    else { ctx.fillStyle = c.color; ctx.fillRect(x + dx, y, w, rh + 1); }
-    // folds catch or lose the light according to how the row leans
-    const lean = (c.off[r + 1] - c.off[r]) * (1 - o);
-    if (Math.abs(lean) > 0.15) {
-      ctx.fillStyle = lean > 0 ? `rgba(255,244,214,${Math.min(0.3, lean * 0.05)})` : `rgba(8,10,30,${Math.min(0.42, -lean * 0.07)})`;
-      ctx.fillRect(x + dx, y, w, rh + 1);
-    }
-  }
-  // dyed hem and loose warp threads
-  const end = c.off[ROWS] * (1 - o);
-  ctx.fillStyle = c.color; ctx.fillRect(x + end, h - 10, w, 10);
-  ctx.strokeStyle = c.color; ctx.lineWidth = 1.5; ctx.beginPath();
-  for (let p = 4; p < w - 2; p += 7) { ctx.moveTo(x + end + p, h); ctx.lineTo(x + end + p + c.vel[ROWS] * 3, h + 8 + ((p * 13) % 9)); }
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-}
-
-function frame(t) {
+function tick() {
   raf = 0;
-  if (!visible || document.hidden || !W || !cloths[0].box) return;
-  ctx.clearRect(0, 0, W, H);
-  let moving = !reduce;
-  cloths.forEach((c) => {
-    if (!reduce) step(c, t);
-    const target = c === current ? 1 : 0;
-    const next = reduce ? target : lerp(c.open, target, 0.11);
-    c.open = Math.abs(next - target) < 0.002 ? target : next;
+  let energy = 0;
+  const before = banners.map((b) => b.a);
+  banners.forEach((b, i) => {
+    // neighbours share a little of each other's swing
+    const near = ((before[i - 1] ?? before[i]) + (before[i + 1] ?? before[i])) / 2 - before[i];
+    b.va = (b.va + near * 0.05 - b.a * 0.018) * 0.955;
+    b.a = clamp(b.a + b.va, -6, 6);
+    if (b.hold === null) { b.vs = (b.vs - b.s * 0.09) * 0.86; b.s += b.vs; } else { b.s = b.hold; b.vs = 0; }
+    energy += Math.abs(b.a) + Math.abs(b.va) + Math.abs(b.s) + Math.abs(b.vs);
+    paint(b);
   });
-  const front = current ? current.open : 0;
-  cloths.filter((c) => c !== current).forEach((c) => draw(c, 1 - Math.max(front - c.open, 0)));
-  if (current) draw(current, 1);
-  // rail and pegs
-  ctx.fillStyle = '#8a5f38'; ctx.fillRect(0, 0, W, 7);
-  ctx.fillStyle = '#d6a23c';
-  if (!current) cloths.forEach((c) => [0.2, 0.8].forEach((f) => ctx.fillRect(c.box.x + c.box.w * f - 3, 0, 6, 17)));
-  if (moving) wake();
+  if (energy > 0.03) wake();
+  else banners.forEach((b) => { b.a = b.va = b.s = b.vs = 0; b.cloth.style.transform = ''; b.tag.style.transform = ''; });
 }
-function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+function wake() { if (!raf && !reduce) raf = requestAnimationFrame(tick); }
+const measure = () => banners.forEach((b) => { b.h = b.li.offsetHeight; });
+new ResizeObserver(measure).observe(field);
+measure();
 
-/* brushing: the pointer drags the rows it passes over */
-function brush(x, y, dx) {
-  cloths.forEach((c) => {
-    if (!c.box || x < c.box.x - 8 || x > c.box.x + c.box.w + 8 || y > c.box.h + 10) return;
-    const at = (y / c.box.h) * ROWS;
-    for (let r = 1; r <= ROWS; r++) c.vel[r] += Math.max(-14, Math.min(14, dx)) * 0.14 * Math.exp(-((r - at) ** 2) / 9);
+/* they drop from the rod, one after another, then settle */
+if (!reduce && scrollY < 40) {
+  banners.forEach((b) => {
+    const drop = b.li.animate([{ transform: 'translateY(-106%)' }, { transform: 'translateY(0)' }], { duration: 760, delay: 90 + b.i * 75, easing: 'cubic-bezier(.3,.75,.3,1)', fill: 'backwards' });
+    drop.onfinish = () => { b.va += (b.i % 2 ? -1 : 1) * 0.3; b.vs += 0.009; wake(); };
   });
 }
+
+let lastX = null;
 field.addEventListener('pointermove', (e) => {
-  if (reduce || current) return;
-  const f = field.getBoundingClientRect();
-  const x = e.clientX - f.left;
-  if (last !== null) brush(x, e.clientY - f.top, x - last);
-  last = x;
+  if (current) return;
+  if (lastX !== null) {
+    const hit = banners.find((b) => { const r = b.li.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; });
+    if (hit) { hit.va += clamp(e.clientX - lastX, -30, 30) * 0.006; wake(); }
+  }
+  lastX = e.clientX;
 });
-field.addEventListener('pointerleave', () => { last = null; });
+field.addEventListener('pointerleave', () => { lastX = null; });
 
-/* opening */
-function show(c, focus = true) {
-  current = c;
-  line.classList.toggle('opened', !!c);
-  $$('[data-inside]', line).forEach((el) => { el.hidden = !c || el.dataset.inside !== c.slug; });
-  if (c && focus) line.querySelector(`[data-inside="${c.slug}"] h2`).focus({ preventScroll: true });
-  wake();
+/* opening: the banner's picture carries over into the opened world */
+function apply(b) {
+  current = b;
+  line.classList.toggle('opened', !!b);
+  view.hidden = !b;
+  if (b) viewImg.src = b.photo;
+  $$('[data-inside]', line).forEach((el) => { el.hidden = !b || el.dataset.inside !== b.slug; });
 }
-function close() {
-  if (!current) return;
-  const a = current.a;
-  show(null);
-  a.focus({ preventScroll: true });
-}
-
-cloths.forEach((c) => {
-  let start = null, pulled = false, moved = false;
-  const set = (v) => { c.pull = v; c.a.style.setProperty('--pull', `${v}px`); wake(); };
-  c.a.addEventListener('dragstart', (e) => e.preventDefault());
-  c.a.addEventListener('pointerdown', (e) => {
-    if (e.button) return;
-    start = { x: e.clientX, y: e.clientY }; pulled = false; moved = false;
+const carry = (b, on) => { b.cloth.firstElementChild.style.viewTransitionName = on ? 'realm' : ''; };
+async function show(next) {
+  const prev = current;
+  const focus = () => (next ? line.querySelector(`[data-inside="${next.slug}"] h2`) : prev?.el)?.focus({ preventScroll: true });
+  if (reduce) { apply(next); focus(); return; }
+  if (!document.startViewTransition) {
+    apply(next); focus();
+    (next ? view : field).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: EASE });
+    return;
+  }
+  if (next && !prev) carry(next, true);
+  const vt = document.startViewTransition(async () => {
+    if (next) carry(next, false);
+    apply(next);
+    if (next) await viewImg.decode().catch(() => {});
+    else if (prev) carry(prev, true);
   });
-  c.a.addEventListener('pointermove', (e) => {
+  try { await vt.updateCallbackDone; focus(); await vt.finished; } catch { /* a newer transition replaced this one */ }
+  if (prev) carry(prev, false);
+}
+
+banners.forEach((b) => {
+  let start = null, moved = false;
+  b.el.addEventListener('dragstart', (e) => e.preventDefault());
+  b.el.addEventListener('pointerdown', (e) => { if (!e.button) { start = { x: e.clientX, y: e.clientY }; moved = false; } });
+  b.el.addEventListener('pointermove', (e) => {
     if (!start) return;
-    const dy = e.clientY - start.y;
-    if (!moved && Math.hypot(e.clientX - start.x, dy) > 7) { moved = true; c.a.setPointerCapture(e.pointerId); }
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!moved && Math.hypot(dx, dy) > 7) { moved = true; b.el.setPointerCapture(e.pointerId); }
     if (!moved) return;
-    pulled = dy > 60;
-    set(Math.max(0, Math.min(90, dy * 0.5)));
+    b.pulled = dy > 60;
+    b.hold = clamp(dy / 900, 0, 0.09);
+    if (reduce) { b.s = b.hold; paint(b); } else wake();
   });
   const end = (e) => {
     if (!start) return;
-    start = null; set(0);
-    if (pulled && e.type === 'pointerup') { for (let r = 1; r <= ROWS; r++) c.vel[r] -= r * 0.06; show(c); }
+    start = null; b.hold = null;
+    if (reduce) { b.s = 0; paint(b); } else wake();
+    if (b.pulled && e.type === 'pointerup') show(b);
+    b.pulled = false;
   };
-  c.a.addEventListener('pointerup', end);
-  c.a.addEventListener('pointercancel', end);
-  c.a.addEventListener('click', (e) => {
+  b.el.addEventListener('pointerup', end);
+  b.el.addEventListener('pointercancel', end);
+  b.el.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    if (!moved || e.detail === 0) show(c);
+    if (!moved || e.detail === 0) show(b);
     moved = false;
   });
-  c.a.addEventListener('focus', () => { if (!reduce && !current) { for (let r = 1; r <= ROWS; r++) c.vel[r] += r * 0.12; wake(); } });
+  b.el.addEventListener('focus', () => { if (!current && b.el.matches(':focus-visible')) { b.va += 0.35; wake(); } });
 });
 
 line.addEventListener('click', (e) => {
-  if (e.target.closest('[data-back]')) close();
+  if (e.target.closest('[data-back]')) show(null);
   const s = e.target.closest('[data-step]');
-  if (s && current) show(cloths[(current.i + Number(s.dataset.step) + cloths.length) % cloths.length]);
+  if (s && current) show(banners[(current.i + Number(s.dataset.step) + banners.length) % banners.length]);
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.documentElement.classList.contains('panel-open')) close(); });
-addEventListener('pageshow', (e) => { if (e.persisted) wake(); });
-document.addEventListener('visibilitychange', wake);
-new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); }).observe(field);
-new ResizeObserver(measure).observe(field);
-line.classList.add('live');
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && current && !document.documentElement.classList.contains('panel-open')) show(null); });
 
-/* ---------- cloth shelf ---------- */
+/* ---------- bolts and the product row ---------- */
+const lengths = $$('[data-length]');
+const arrows = $$('[data-slide]');
+const row = () => lengths.find((l) => !l.hidden).querySelector('ul');
+const ends = () => {
+  const ul = row();
+  arrows[0].disabled = ul.scrollLeft < 8;
+  arrows[1].disabled = ul.scrollLeft > ul.scrollWidth - ul.clientWidth - 8;
+};
+/* the print slides off each picture, like cloth being drawn back */
+function reveal(l) {
+  if (reduce) return;
+  $$('.veil', l).slice(0, 6).forEach((v, i) => {
+    v.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(101%)', opacity: 1 }], { duration: 640, delay: 160 + i * 55, easing: EASE, fill: 'backwards' });
+  });
+}
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bolt]');
-  if (!b) return;
-  $$('[data-bolt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  $$('[data-length]').forEach((l) => {
-    const on = l.dataset.length === b.dataset.bolt;
-    l.hidden = !on;
-    // unrolls from the left like cloth off a bolt
-    if (on && !reduce) l.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.2,1)' });
-  });
+  if (b && b.getAttribute('aria-pressed') !== 'true') {
+    $$('[data-bolt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    lengths.forEach((l) => {
+      l.hidden = l.dataset.length !== b.dataset.bolt;
+      if (!l.hidden) { l.querySelector('ul').scrollLeft = 0; reveal(l); }
+    });
+    ends();
+  }
+  const s = e.target.closest('[data-slide]');
+  if (s) row().scrollBy({ left: Number(s.dataset.slide) * row().clientWidth * 0.85, behavior: reduce ? 'auto' : 'smooth' });
 });
 $$('[data-pull]').forEach((ul) => {
   let from = null, moved = false;
+  ul.addEventListener('scroll', ends, { passive: true });
   ul.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) { from = { x: e.clientX, s: ul.scrollLeft }; moved = false; } });
   addEventListener('pointermove', (e) => {
     if (!from) return;
@@ -191,17 +172,21 @@ $$('[data-pull]').forEach((ul) => {
   addEventListener('pointerup', () => { from = null; ul.classList.remove('dragging'); });
   ul.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 });
+addEventListener('resize', ends);
+ends();
 
 /* ---------- thread ---------- */
+const thread = document.querySelector('[data-thread]');
 const needle = document.querySelector('[data-needle]');
+const seam = needle.parentElement;
 const stations = $$('.stations li');
 const max = Number(needle.max);
 const sew = (v) => {
   needle.value = v;
-  needle.parentElement.style.setProperty('--p', v / max);
-  const on = Math.round(v);
-  stations.forEach((li, i) => li.classList.toggle('on', i === on));
-  needle.setAttribute('aria-valuetext', stations[on].textContent.trim());
+  seam.style.setProperty('--p', v / max);
+  const now = Math.floor(v + 0.02);
+  stations.forEach((li, i) => { li.classList.toggle('on', i <= now); li.classList.toggle('now', i === now); });
+  needle.setAttribute('aria-valuetext', stations[now].querySelector('button').textContent.trim());
 };
 needle.addEventListener('input', () => sew(Number(needle.value)));
 needle.addEventListener('change', () => sew(Math.round(Number(needle.value))));
@@ -209,7 +194,19 @@ needle.addEventListener('keydown', (e) => {
   const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
   if (!d) return;
   e.preventDefault();
-  sew(Math.max(0, Math.min(max, Math.round(Number(needle.value)) + d)));
+  sew(clamp(Math.round(Number(needle.value)) + d, 0, max));
 });
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-station]'); if (s) sew(Number(s.dataset.station)); });
+/* scrolling past the section draws the needle along too */
+if (!reduce) {
+  let queued = false;
+  const follow = () => {
+    queued = false;
+    const r = seam.getBoundingClientRect();
+    if (r.bottom < 0) return;
+    sew(clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.5), 0, 1) * max);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }, { passive: true });
+  thread.classList.add('live');
+}
 sew(0);

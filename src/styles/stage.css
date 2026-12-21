@@ -178,3 +178,7 @@
 .st-field { min-width: 0; overflow: clip; }
 .v-opts label { text-transform: none; }
 @media (max-width: 719px) { .m-now { top: 62%; padding-block: .35rem; } .m-ring { top: 40%; } }
+
+/* the picture carries over from the homepage banner that was opened */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.st-back { view-transition-name: realm; }

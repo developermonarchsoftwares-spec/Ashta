@@ -27,28 +27,30 @@ const steps = [
   <section class="line" aria-labelledby="line-title" data-line>
     <div class="line-head">
       <h1 id="line-title">Some stories are worn. Some are woven.</h1>
-      <p data-how>Seven worlds hang here. Brush through them, then pull one down to look inside.</p>
+      <p>Seven worlds hang here. Brush through them, then pull one down to look inside.</p>
     </div>
 
     <div class="line-field" data-field>
-      <canvas data-cloth aria-hidden="true"></canvas>
+      <div class="rod" aria-hidden="true"></div>
       <ul class="hang" aria-label="The seven worlds">
-        {realms.map((r, i) => (
-          <li style={`--i:${i}`}>
-            <a href={`/worlds/${r.slug}/`} data-realm={r.slug} data-photo={r.photo} data-color={r.color} style={`background-image:url(${r.photo});--c:${r.color}`}>
+        {realms.map((r) => (
+          <li>
+            <a href={`/worlds/${r.slug}/`} data-realm={r.slug} data-photo={r.photo} style={`--c:${r.color}`}>
+              <span class="cloth"><img src={`/worlds/strip/${r.slug}.webp`} alt="" width="400" height="1000" decoding="async" draggable="false" /></span>
               <span class="hem-tag">{r.short}</span>
             </a>
           </li>
         ))}
       </ul>
 
+      <div class="view" data-view hidden><img alt="" width="1920" height="1080" /></div>
       {realms.map((r, i) => (
         <article class="inside" data-inside={r.slug} hidden aria-labelledby={`in-${r.slug}`}>
           <div class="inside-text">
             <h2 id={`in-${r.slug}`} tabindex="-1">{r.name}</h2>
             <p class="concept">{r.concept}</p>
             <p>{r.blurb}</p>
-            <a class="btn solid" href={`/worlds/${r.slug}/`} data-portal data-portal-color={r.color}>Enter this world</a>
+            <a class="btn solid" href={`/worlds/${r.slug}/`}>Enter this world</a>
           </div>
           <ul class="peek" aria-label="Some pieces you will find there">
             {r.peek.map((p) => (
@@ -56,7 +58,7 @@ const steps = [
             ))}
           </ul>
           <div class="inside-nav">
-            <button type="button" data-step="-1" aria-label={`Previous world`}>‹</button>
+            <button type="button" data-step="-1" aria-label="Previous world">‹</button>
             <button type="button" data-back>All seven worlds</button>
             <button type="button" data-step="1" aria-label="Next world">›</button>
             <span class="sr-only">World {i + 1} of {realms.length}</span>
@@ -72,32 +74,45 @@ const steps = [
       <p>Unroll a fabric to see what has been made from it.</p>
       <div class="shelf" role="group" aria-label="Fabrics">
         {cloths.map((c, i) => (
-          <button type="button" class="bolt" data-bolt={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`cloth-${i}`}>
-            <span class="roll" style={`background-image:url(${img(c.items[0].images[0])})`} aria-hidden="true"></span>
+          <button type="button" class="bolt" data-bolt={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`cloth-${i}`} style={`--print:url(${img(c.items[0].images[0])})`}>
+            <span class="roll" aria-hidden="true"><span class="flap"></span><span class="core"></span></span>
             <b>{c.name}</b><small>{c.items.length} {c.items.length === 1 ? 'piece' : 'pieces'}</small>
           </button>
         ))}
       </div>
-    </div>
-    {cloths.map((c, i) => (
-      <div class="length" id={`cloth-${i}`} data-length={i} hidden={i !== 0 ? true : undefined}>
-        <ul data-pull tabindex="0" aria-label={`Pieces in ${c.name}`}>
-          {c.items.map((p) => (
-            <li data-card data-slug={p.slug} data-name={p.name} data-price={p.price ?? ''} data-img={img(p.images[0])}>
-              <a href={`/products/${p.slug}/`}><img src={img(p.images[0])} alt="" width="640" height="960" loading="lazy" draggable="false" /><b>{p.name}</b></a>
-              <span class="price">{inr(p.price) ?? 'Ask for price'}</span>
-              {p.price && p.inStock ? (
-                p.group !== 'makers'
-                  ? <button type="button" class="quick" data-quick aria-expanded="false">Choose size</button>
-                  : <button type="button" class="quick" data-size="-">Add to bag</button>
-              ) : <a class="quick" href={`/products/${p.slug}/`}>View</a>}
-              {p.price && p.inStock && p.group !== 'makers' && <div class="sizes" hidden role="group" aria-label={`Size for ${p.name}`}>{sizes.map((s) => <button type="button" data-size={s}>{s}</button>)}</div>}
-            </li>
-          ))}
-        </ul>
+      {cloths.map((c, i) => (
+        <div class="length" id={`cloth-${i}`} data-length={i} hidden={i !== 0 ? true : undefined} style={`--print:url(${img(c.items[0].images[0])})`}>
+          <ul data-pull tabindex="0" aria-label={`Pieces in ${c.name}`}>
+            {c.items.map((p) => (
+              <li data-card data-slug={p.slug} data-name={p.name} data-price={p.price ?? ''} data-img={img(p.images[0])}>
+                <div class="media">
+                  <a href={`/products/${p.slug}/`} tabindex="-1" aria-hidden="true">
+                    <img src={img(p.images[0])} alt="" width="640" height="960" loading="lazy" draggable="false" />
+                    {p.images[1] && <img class="alt" src={img(p.images[1])} alt="" width="640" height="960" loading="lazy" draggable="false" />}
+                    <span class="veil"></span>
+                  </a>
+                  {p.price && p.inStock && p.group !== 'makers' && <div class="sizes" hidden role="group" aria-label={`Size for ${p.name}`}>{sizes.map((s) => <button type="button" data-size={s}>{s}</button>)}</div>}
+                </div>
+                <a class="name" href={`/products/${p.slug}/`}>{p.name}</a>
+                <span class="price">{inr(p.price) ?? 'Ask for price'}</span>
+                {p.price && p.inStock ? (
+                  p.group !== 'makers'
+                    ? <button type="button" class="quick" data-quick aria-expanded="false">Choose size</button>
+                    : <button type="button" class="quick" data-size="-">Add to bag</button>
+                ) : <a class="quick" href={`/products/${p.slug}/`}>View</a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="row-foot">
+        <a class="btn" href="/collections/">Shop all {allProducts.length} pieces</a>
+        <div class="arrows">
+          <button type="button" data-slide="-1" aria-label="Previous pieces">‹</button>
+          <button type="button" data-slide="1" aria-label="Next pieces">›</button>
+        </div>
       </div>
-    ))}
-    <p class="wrap all"><a class="btn" href="/collections/">Shop all {allProducts.length} pieces</a></p>
+    </div>
   </section>
 
   <section class="thread" aria-labelledby="thread-title" data-thread>
@@ -105,11 +120,12 @@ const steps = [
       <h2 id="thread-title">From cloth to you</h2>
       <p>Draw the needle along to follow how a piece reaches you.</p>
       <div class="seam">
-        <span class="stitch" aria-hidden="true"></span><span class="stitch done" aria-hidden="true"></span>
+        <span class="stitch" aria-hidden="true"></span>
+        <span class="sewn" aria-hidden="true"><span><span class="done"></span></span></span>
         <input type="range" min="0" max={steps.length - 1} step="0.01" value="0" aria-label="How a piece reaches you" data-needle />
       </div>
       <ol class="stations">
-        {steps.map((s, i) => <li class={i === 0 ? 'on' : ''}><button type="button" data-station={i}>{s.t}</button><p>{s.d}</p></li>)}
+        {steps.map((s, i) => <li class={i === 0 ? 'on now' : ''}><button type="button" data-station={i}>{s.t}</button><p>{s.d}</p></li>)}
       </ol>
       <p class="upcycle">Production waste, trims and cut pieces, is upcycled into patchwork and one-of-a-kind pieces.</p>
     </div>
@@ -122,7 +138,6 @@ const steps = [
         <p class="lead">Born out of instinct, emotion, and a love for clothing.</p>
         <p>Ashta is rooted in Coimbatore, Tamil Nadu. Behind it are Samyuktha and Nandini, and with them are women tailors and artisans who specialise in what they do best.</p>
         <p>It is for those who seek a deeper connection between what they wear and the world they live in.</p>
-        <span class="pending">The founders’ own words and fuller origin story: pending the client conversation and approved quotes.</span>
         <blockquote>
           <p>We hope every piece you receive from us feels like a warm hug and reminds you of home.</p>
           <footer>Peranbum Nandriyum, Samyuktha Rajaram, Nandini Rajaram, and Team Ashta</footer>

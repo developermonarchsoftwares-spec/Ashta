@@ -2,7 +2,7 @@
  "products": [
   {
    "slug": "arakku-ajarkh-kurta",
-   "name": "Arakku Ajarkh Kurta",
+   "name": "Arakku Ajrakh Kurta",
    "group": "women",
    "collection": "yukta",
    "tagline": "",
@@ -34,7 +34,7 @@
   },
   {
    "slug": "irul-ajarkh-kurta",
-   "name": "Irul Ajarkh Kurta",
+   "name": "Irul Ajrakh Kurta",
    "group": "women",
    "collection": "yukta",
    "tagline": "",
@@ -66,7 +66,7 @@
   },
   {
    "slug": "avuri-ajarkh-kurta",
-   "name": "Avuri Ajarkh Kurta",
+   "name": "Avuri Ajrakh Kurta",
    "group": "women",
    "collection": "yukta",
    "tagline": "",
@@ -304,7 +304,7 @@
   },
   {
    "slug": "velli-ajarkh-kurta",
-   "name": "Velli Ajarkh Kurta",
+   "name": "Velli Ajrakh Kurta",
    "group": "men",
    "collection": "kurtas",
    "tagline": "",
